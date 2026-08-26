@@ -1,0 +1,14 @@
+{
+  "name": "ggg",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HyperEVM (chain 999) pupfun buy planner with a required gas-skim treasury.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "plan": "node src/cli.js plan"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "chainId": 999,
+  "rpcUrl": "https://rpc.hyperliquid.xyz/evm",
+  "gasSkimTreasury": "",
+  "gasSkimBps": 50,
+  "pupfun": {
+    "venue": "pupfun",
+    "buySelector": "0x7deb6025"
+  }
+}
