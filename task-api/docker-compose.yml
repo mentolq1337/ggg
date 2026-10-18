@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: dev-secret-change-in-production
+      DATABASE_URL: sqlite:///./tasks.db
+    volumes:
+      - ./app:/app/app
