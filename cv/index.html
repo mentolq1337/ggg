@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tomasz Majczyna – CV</title>
+<style>
+  :root {
+    --ink: #1b2430;
+    --muted: #5a6879;
+    --accent: #1f4e79;
+    --rule: #d8dee6;
+    --page-w: 210mm;
+    --page-h: 297mm;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #e9edf2;
+    font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------- toolbar ---------- */
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 12px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 1px 6px rgba(27, 36, 48, 0.08);
+  }
+
+  .toolbar button {
+    font: inherit;
+    font-size: 14px;
+    padding: 8px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .toolbar button:hover { background: #f3f6fa; border-color: #b9c4d2; }
+  .toolbar button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .toolbar button.primary:hover { background: #17405f; }
+
+  .toolbar .hint {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  #status { font-size: 13px; color: var(--muted); min-width: 110px; }
+
+  /* ---------- page ---------- */
+
+  .page {
+    width: var(--page-w);
+    min-height: var(--page-h);
+    margin: 24px auto;
+    padding: 16mm 16mm 14mm;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(27, 36, 48, 0.14);
+  }
+
+  header.cv-head {
+    display: flex;
+    align-items: center;
+    gap: 14mm;
+    padding-bottom: 6mm;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .identity { flex: 1; min-width: 0; }
+
+  h1 {
+    margin: 0 0 2mm;
+    font-size: 26pt;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+  }
+
+  .title-line {
+    font-size: 11pt;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 2mm;
+  }
+
+  .contact {
+    font-size: 9.5pt;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ---------- photo ---------- */
+
+  .photo-frame {
+    position: relative;
+    width: 32mm;
+    height: 42mm;
+    flex: 0 0 auto;
+    border: 1px dashed #b9c4d2;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #f3f6fa;
+    cursor: pointer;
+  }
+
+  .photo-frame.round { border-radius: 50%; width: 36mm; height: 36mm; }
+  .photo-frame.has-photo { border-style: solid; border-color: var(--rule); }
+  .photo-frame.dragover { border-color: var(--accent); background: #e4edf6; }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    padding: 6px;
+    font-size: 9pt;
+    color: var(--muted);
+  }
+
+  .photo-frame.has-photo .photo-placeholder { display: none; }
+  .photo-placeholder svg { width: 26px; height: 26px; stroke: #9aa8b8; fill: none; stroke-width: 1.6; }
+
+  /* ---------- sections ---------- */
+
+  section { margin-top: 6mm; }
+
+  h2 {
+    margin: 0 0 2.5mm;
+    font-size: 11pt;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1mm;
+  }
+
+  p, li { font-size: 9.8pt; line-height: 1.5; margin: 0 0 1.5mm; }
+
+  ul { margin: 0 0 2mm; padding-left: 5mm; }
+
+  .entry { margin-bottom: 3.5mm; }
+  .entry:last-child { margin-bottom: 0; }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 6mm;
+    align-items: baseline;
+  }
+
+  .entry-title { font-size: 10pt; font-weight: 600; }
+  .entry-date { font-size: 9pt; color: var(--muted); white-space: nowrap; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 38mm 1fr;
+    gap: 1mm 4mm;
+    font-size: 9.8pt;
+  }
+
+  .skills-grid .label { font-weight: 600; }
+
+  /* ---------- editing affordances ---------- */
+
+  [contenteditable="true"]:hover {
+    outline: 1px dashed #c3cedb;
+    outline-offset: 2px;
+  }
+
+  [contenteditable="true"]:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    background: #f7fAfd;
+  }
+
+  body.locked [contenteditable]:hover,
+  body.locked [contenteditable]:focus { outline: none; background: transparent; }
+
+  /* ---------- print ---------- */
+
+  @page { size: A4; margin: 0; }
+
+  @media print {
+    body { background: #fff; }
+    .toolbar, .no-print { display: none !important; }
+    .page {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      box-shadow: none;
+      padding: 14mm 16mm;
+    }
+    [contenteditable]:hover, [contenteditable]:focus { outline: none !important; background: none !important; }
+    .photo-frame:not(.has-photo) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <button id="btn-photo" class="primary">Wgraj zdjęcie</button>
+  <button id="btn-shape">Kształt: prostokąt</button>
+  <button id="btn-remove-photo">Usuń zdjęcie</button>
+  <button id="btn-lock">Zablokuj edycję</button>
+  <button id="btn-pdf">Zapisz jako PDF</button>
+  <button id="btn-reset">Przywróć oryginał</button>
+  <span id="status"></span>
+  <span class="hint">Kliknij w dowolny tekst, aby go zmienić. Zmiany zapisują się automatycznie w przeglądarce.</span>
+</div>
+
+<input type="file" id="photo-input" accept="image/*" hidden />
+
+<div class="page" id="page">
+
+  <header class="cv-head">
+    <div class="identity">
+      <h1 contenteditable="true">Tomasz Majczyna</h1>
+      <div class="title-line" contenteditable="true">IT Student – Programming | Java · Python · JavaScript</div>
+      <div class="contact" contenteditable="true">
+        Oslo, Norway &nbsp;|&nbsp; tomek.majczyna09@gmail.com &nbsp;|&nbsp; +47 462 49 716
+      </div>
+    </div>
+
+    <div class="photo-frame" id="photo-frame" title="Kliknij lub upuść zdjęcie">
+      <img id="photo-img" alt="" hidden />
+      <div class="photo-placeholder">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c1.3-4 4.2-6 7.5-6s6.2 2 7.5 6"/></svg>
+        <span>Dodaj zdjęcie</span>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2 contenteditable="true">Profile</h2>
+    <p contenteditable="true">Third-year Bachelor's student in Information Technology (Programming) at Kristiania University of Applied Sciences, fluent in English and Norwegian. Experienced in Java, Python, JavaScript, SQL, Linux and Git through course projects, including team-based work using Scrum. Interested in software development and cloud technologies, and looking for a bachelor thesis project where I can solve a real problem as part of a team.</p>
+  </section>
+
+  <section>
+    <h2 contenteditable="true">Education</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title" contenteditable="true">Bachelor in Information Technology (Programming), Kristiania University of Applied Sciences, Oslo, Norway</div>
+        <div class="entry-date" contenteditable="true">Aug 2024 – Jun 2027</div>
+      </div>
+      <p contenteditable="true">Relevant courses: Object-Oriented Programming, Backend Programming, Databases, Algorithms and Data Structures, Web Development and API Design, Information Security, Microservices (in progress), DevOps in the Cloud (in progress).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 contenteditable="true">Projects</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title" contenteditable="true">Agile Group Project (Scrum), Kristiania</div>
+        <div class="entry-date" contenteditable="true">2026 (in progress)</div>
+      </div>
+      <p contenteditable="true">Team project for an external company, using Scrum and agile tools.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title" contenteditable="true">Backend Application (Java), Kristiania</div>
+        <div class="entry-date" contenteditable="true">2025</div>
+      </div>
+      <p contenteditable="true">Backend application with a database, business logic and automated unit tests. Tools: Java, SQL, Git.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title" contenteditable="true">Creative Web Project, Kristiania</div>
+        <div class="entry-date" contenteditable="true">2024</div>
+      </div>
+      <p contenteditable="true">Team project building an interactive website with CSS animations. Tools: HTML, CSS, JavaScript.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 contenteditable="true">Skills</h2>
+    <div class="skills-grid">
+      <div class="label" contenteditable="true">Programming</div>
+      <div contenteditable="true">Java, Python, SQL, JavaScript</div>
+      <div class="label" contenteditable="true">Web</div>
+      <div contenteditable="true">HTML, CSS</div>
+      <div class="label" contenteditable="true">Tools and systems</div>
+      <div contenteditable="true">Git, Linux</div>
+      <div class="label" contenteditable="true">Other</div>
+      <div contenteditable="true">Mathematics, teamwork, problem solving</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 contenteditable="true">Languages</h2>
+    <p contenteditable="true">Polish: native &nbsp;|&nbsp; English: C1 &nbsp;|&nbsp; Norwegian: C1</p>
+  </section>
+
+  <section>
+    <h2 contenteditable="true">Interests</h2>
+    <p contenteditable="true">Football, gym, gaming</p>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var STORAGE_KEY = "cv-tomasz-majczyna";
+  var page = document.getElementById("page");
+  var frame = document.getElementById("photo-frame");
+  var img = document.getElementById("photo-img");
+  var input = document.getElementById("photo-input");
+  var status = document.getElementById("status");
+  var shapeBtn = document.getElementById("btn-shape");
+  var lockBtn = document.getElementById("btn-lock");
+  var pristineHTML = page.innerHTML;
+  var statusTimer;
+
+  function flash(text) {
+    status.textContent = text;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(function () { status.textContent = ""; }, 2000);
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, page.innerHTML);
+      flash("Zapisano");
+    } catch (e) {
+      flash("Zdjęcie za duże, aby zapisać");
+    }
+  }
+
+  var saveTimer;
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 600);
+  }
+
+  function rebind() {
+    frame = document.getElementById("photo-frame");
+    img = document.getElementById("photo-img");
+    bindPhoto();
+    syncShapeLabel();
+  }
+
+  function syncShapeLabel() {
+    shapeBtn.textContent = frame.classList.contains("round")
+      ? "Kształt: koło"
+      : "Kształt: prostokąt";
+  }
+
+  function setPhoto(dataUrl) {
+    img.src = dataUrl;
+    img.hidden = false;
+    frame.classList.add("has-photo");
+    save();
+  }
+
+  // Phone photos are several MB, which overflows the localStorage quota,
+  // so downscale to a size that is still sharp when printed.
+  var MAX_SIDE = 900;
+
+  function shrink(dataUrl, done) {
+    var probe = new Image();
+    probe.onerror = function () { done(dataUrl); };
+    probe.onload = function () {
+      var scale = Math.min(1, MAX_SIDE / Math.max(probe.width, probe.height));
+      if (scale === 1 && dataUrl.length < 600000) return done(dataUrl);
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.round(probe.width * scale);
+      canvas.height = Math.round(probe.height * scale);
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(probe, 0, 0, canvas.width, canvas.height);
+      done(canvas.toDataURL("image/jpeg", 0.88));
+    };
+    probe.src = dataUrl;
+  }
+
+  function readFile(file) {
+    if (!file || !/^image\//.test(file.type)) return;
+    var reader = new FileReader();
+    reader.onload = function () { shrink(reader.result, setPhoto); };
+    reader.readAsDataURL(file);
+  }
+
+  function bindPhoto() {
+    frame.addEventListener("click", function () { input.click(); });
+    frame.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      frame.classList.add("dragover");
+    });
+    frame.addEventListener("dragleave", function () { frame.classList.remove("dragover"); });
+    frame.addEventListener("drop", function (e) {
+      e.preventDefault();
+      frame.classList.remove("dragover");
+      readFile(e.dataTransfer.files[0]);
+    });
+  }
+
+  input.addEventListener("change", function () {
+    readFile(input.files[0]);
+    input.value = "";
+  });
+
+  document.getElementById("btn-photo").addEventListener("click", function () { input.click(); });
+
+  document.getElementById("btn-remove-photo").addEventListener("click", function () {
+    img.removeAttribute("src");
+    img.hidden = true;
+    frame.classList.remove("has-photo");
+    save();
+  });
+
+  shapeBtn.addEventListener("click", function () {
+    frame.classList.toggle("round");
+    syncShapeLabel();
+    save();
+  });
+
+  lockBtn.addEventListener("click", function () {
+    var locked = document.body.classList.toggle("locked");
+    page.querySelectorAll("[contenteditable]").forEach(function (el) {
+      el.setAttribute("contenteditable", locked ? "false" : "true");
+    });
+    lockBtn.textContent = locked ? "Odblokuj edycję" : "Zablokuj edycję";
+  });
+
+  document.getElementById("btn-pdf").addEventListener("click", function () {
+    window.print();
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    if (!confirm("Przywrócić treść z oryginalnego CV? Zmiany i zdjęcie zostaną usunięte.")) return;
+    page.innerHTML = pristineHTML;
+    localStorage.removeItem(STORAGE_KEY);
+    rebind();
+    flash("Przywrócono");
+  });
+
+  // Keep pasted text plain so the layout stays consistent.
+  page.addEventListener("paste", function (e) {
+    if (!e.target.isContentEditable) return;
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData("text/plain");
+    document.execCommand("insertText", false, text);
+  });
+
+  page.addEventListener("input", saveSoon);
+
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+      e.preventDefault();
+      save();
+    }
+  });
+
+  var stored = localStorage.getItem(STORAGE_KEY);
+  if (stored) {
+    page.innerHTML = stored;
+    rebind();
+    flash("Wczytano zapisaną wersję");
+  } else {
+    bindPhoto();
+  }
+})();
+</script>
+
+</body>
+</html>
