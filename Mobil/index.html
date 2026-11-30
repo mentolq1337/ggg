@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logg inn</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="logg-inn-side">
+  <main class="logg-inn">
+    <header class="logg-inn-topp">
+      <h1>Velkommen tilbake</h1>
+      <p>Logg inn for å fortsette til prosjektene dine.</p>
+    </header>
+
+    <form class="logg-inn-skjema">
+      <label for="brukernavn">Brukernavn</label>
+      <input type="text" id="brukernavn" placeholder="Skriv inn brukernavn">
+
+      <label for="passord">Passord</label>
+      <div class="passord-felt">
+        <input type="password" id="passord" placeholder="Skriv inn passord">
+        <button type="button" class="vis-passord" aria-label="Vis passord"
+          onclick="const p = document.getElementById('passord'); p.type = p.type === 'password' ? 'text' : 'password';">
+          👁
+        </button>
+      </div>
+
+      <a href="#" class="glemt-passord">Glemt passord?</a>
+
+      <button type="button" class="knapp-hvit" onclick="location.href='index.html'">
+        Logg inn
+      </button>
+
+      <div class="eller"><span>eller</span></div>
+
+      <button type="button" class="knapp-kant" onclick="location.href='index.html'">
+        Logg inn med Face ID
+      </button>
+    </form>
+
+    <p class="tilgang">Trenger du tilgang? Kontakt administrator.</p>
+
+  </main>
+</body>
+</html>
