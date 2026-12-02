@@ -13,7 +13,7 @@
       <p>Logg inn for å fortsette til prosjektene dine.</p>
     </header>
 
-    <form class="logg-inn-skjema">
+    <form class="logg-inn-skjema" onsubmit="loggInn(event)">
       <label for="brukernavn">Brukernavn</label>
       <input type="text" id="brukernavn" placeholder="Skriv inn brukernavn">
 
@@ -26,21 +26,46 @@
         </button>
       </div>
 
-      <a href="#" class="glemt-passord">Glemt passord?</a>
+      <a href="#" class="glemt-passord"
+        onclick="document.getElementById('glemt-melding').hidden = false; return false;">
+        Glemt passord?
+      </a>
+      <p id="glemt-melding" class="glemt-melding" hidden>
+        Kontakt administratoren din for å få nytt passord.
+      </p>
 
-      <button type="button" class="knapp-hvit" onclick="location.href='index.html'">
-        Logg inn
-      </button>
+      <p id="feilmelding" class="feilmelding" hidden>
+        Skriv inn både brukernavn og passord.
+      </p>
+
+      <button type="submit" class="knapp-hvit">Logg inn</button>
 
       <div class="eller"><span>eller</span></div>
 
-      <button type="button" class="knapp-kant" onclick="location.href='index.html'">
+      <button type="button" class="knapp-kant" onclick="location.href='i-dag.html'">
         Logg inn med Face ID
       </button>
     </form>
 
     <p class="tilgang">Trenger du tilgang? Kontakt administrator.</p>
-
   </main>
+
+  <script>
+    function loggInn(event) {
+      event.preventDefault();
+
+      const brukernavn = document.getElementById('brukernavn').value.trim();
+      const passord = document.getElementById('passord').value;
+      const feil = document.getElementById('feilmelding');
+
+      if (brukernavn === '' || passord === '') {
+        feil.hidden = false;
+        return;
+      }
+
+      feil.hidden = true;
+      location.href = 'i-dag.html';
+    }
+  </script>
 </body>
 </html>
