@@ -106,28 +106,51 @@ h2 {
 }
 
 /* Bunnmenyen */
+/* Bunnmenyen (samme som de andre sidene) */
 .meny {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  max-width: 430px; 
-  margin: 0 auto; 
+  max-width: 420px;
+  margin: 0 auto;
   display: flex;
   justify-content: space-around;
   background-color: white;
-  border-top: 1px solid #e2e7e8;
-  padding: 10px 0;
+  border-top: 1px solid #e5e7eb;
+  padding: 8px 0 12px;
 }
 
 .meny a {
-  text-align: center;
-  font-size: 12px;
-  color: #66767b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
   text-decoration: none;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.meny .ikon {
+  display: flex;
+  padding: 6px 20px;
+  border-radius: 16px;
+}
+
+.meny svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .meny a.aktiv {
   color: #0b7a75;
-  font-weight: bold;
+}
+
+.meny a.aktiv .ikon {
+  background-color: #e6f4f2;
 }
