@@ -1,0 +1,153 @@
+/* ===== Felles ===== */
+:root {
+  --gronn: #0f766e;
+  --hvit: #ffffff;
+  --tekst: #1f2937;
+}
+
+html {
+  background: #1f2937;   /* mørk grå rundt "telefonen" på PC */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--tekst);
+  max-width: 420px;   /* aldri bredere enn en mobil */
+  margin: 0 auto;     /* midt på skjermen på PC */
+  min-height: 100vh;
+}
+
+/* ===== Logg inn ===== */
+.logg-inn-side {
+  background: var(--gronn);
+  color: var(--hvit);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+}
+
+.logg-inn {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+}
+
+.logg-inn-topp {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logg-inn-topp h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.logg-inn-topp p {
+  font-size: 14px;
+}
+
+.logg-inn-skjema {
+  display: flex;
+  flex-direction: column;
+}
+
+.logg-inn-skjema label {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 6px;
+}
+
+.logg-inn-skjema input {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.passord-felt {
+  position: relative;
+}
+
+.vis-passord {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.glemt-passord {
+  align-self: flex-end;
+  color: var(--hvit);
+  font-size: 13px;
+  margin: 10px 0 20px;
+}
+
+.glemt-melding {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.knapp-hvit {
+  background: var(--hvit);
+  color: var(--gronn);
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.eller {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+  font-size: 12px;
+}
+
+.eller::before,
+.eller::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.knapp-kant {
+  background: transparent;
+  color: var(--hvit);
+  border: 1px solid var(--hvit);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.tilgang {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 40px;
+}
+.feilmelding {
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
