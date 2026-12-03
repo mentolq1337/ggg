@@ -1,0 +1,92 @@
+* {
+  box-sizing: border-box;
+}
+
+h2 {
+  font-size: 13px;
+  color: #66767b;
+  text-transform: uppercase;
+  margin-top: 24px;
+}
+
+.undertekst {
+  color: #66767b;
+  margin-top: 0;
+}
+
+/* Kortet øverst med DU */
+.profilkort {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: white;
+  padding: 18px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: #16262a;
+}
+
+.profilkort small {
+  color: #66767b;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #e3f1ef;
+  color: #0b7a75;
+  font-weight: bold;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Listene med innstillinger */
+.liste {
+  background-color: white;
+  border-radius: 18px;
+}
+
+.liste a,
+.liste button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 18px;
+  border: none;
+  border-bottom: 1px solid #e2e7e8;
+  background: none;
+  font-size: 16px;
+  color: #16262a;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.liste a:last-child,
+.liste button:last-child {
+  border-bottom: none;
+}
+
+.liste span {
+  color: #66767b;
+}
+
+/* Logg ut */
+.logg-ut {
+  display: block;
+  margin: 24px auto 0 auto;
+  background: none;
+  border: none;
+  color: #d0392f;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#melding {
+  text-align: center;
+  color: #0b7a75;
+}

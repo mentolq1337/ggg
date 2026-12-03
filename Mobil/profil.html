@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="book-jobb.css" />
+    <link rel="stylesheet" href="profil.css" />
+  </head>
+  <body class="book-side">
+    <header class="book-topp">
+      <h1>Profil</h1>
+    </header>
+
+    <main class="book-innhold">
+      <p class="undertekst">Alt om kontoen din, samlet på ett sted.</p>
+
+      <a href="#" class="profilkort">
+        <span class="avatar">DU</span>
+        <span>
+          <strong>Din profil</strong><br />
+          <small>Person- og kontaktopplysninger</small>
+        </span>
+      </a>
+
+      <h2>Innstillinger</h2>
+      <div class="liste">
+        <a href="#">Kontoinnstillinger</a>
+        <a href="#">Appspråk<span>Norsk</span></a>
+        <button id="varsler">Varsler<span id="varsler-verdi">På</span></button>
+        <a href="#">Utseende<span>Systemstandard</span></a>
+      </div>
+
+      <h2>Hjelp og sikkerhet</h2>
+      <div class="liste">
+        <a href="#">Personvern og sikkerhet</a>
+        <a href="#">Hjelpesenter</a>
+        <a href="#">Om appen</a>
+      </div>
+
+      <button id="logg-ut" class="logg-ut">Logg ut</button>
+      <p id="melding"></p>
+    </main>
+
+    <div class="bunn">
+      <nav class="meny">
+        <a href="i-dag.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="5" width="16" height="16" rx="2" />
+              <path d="M16 3v4M8 3v4M4 11h16M8 15h2v2H8z" />
+            </svg>
+          </span>
+          I dag
+        </a>
+        <a href="kart.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z" />
+              <path d="M9 4v13M15 7v13" />
+            </svg>
+          </span>
+          Kart
+        </a>
+        <a href="avvik.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4L2.5 20h19z" />
+              <path d="M12 10v4M12 17v.01" />
+            </svg>
+          </span>
+          Avvik
+        </a>
+        <a href="profil.html" class="aktiv">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2" />
+            </svg>
+          </span>
+          Profil
+        </a>
+      </nav>
+    </div>
+    <!-- NY -->
+
+    <script src="profil.js"></script>
+  </body>
+</html>
