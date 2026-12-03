@@ -1,0 +1,143 @@
+[hidden] {
+    display: none !important;
+  }
+  
+  body.book-side {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .book-topp {
+    justify-content: center;
+  }
+  
+  .book-topp h1 {
+    font-size: 28px;
+    text-align: center;
+  }
+  
+  .book-innhold {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    padding: 24px 20px calc(96px + env(safe-area-inset-bottom));
+  }
+  
+  .liten-tittel {
+    font-size: 16px;
+    text-align: center;
+  }
+  
+  #liste,
+  #detalj,
+  .meldinger {
+    width: 100%;
+  }
+  
+  .meldinger {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .melding {
+    width: 100%;
+    min-height: 104px;
+    border: 2px solid #e5e7eb;
+    border-radius: 16px;
+    background: var(--hvit);
+    padding: 18px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(15, 118, 110, 0.08);
+  }
+  
+  .melding.ulest {
+    border-color: var(--gronn);
+    background: #f3fbfa;
+  }
+  
+  .melding:active,
+  #ferdig:active,
+  #tilbake:active {
+    transform: scale(0.98);
+  }
+  
+  .melding:focus-visible,
+  #ferdig:focus-visible,
+  #tilbake:focus-visible {
+    outline: 3px solid var(--gronn);
+    outline-offset: 2px;
+  }
+  
+  .fra {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gronn);
+  }
+  
+  .emne {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--tekst);
+  }
+  
+  #detalj {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  
+  #detalj-fra,
+  #detalj-tittel,
+  #detalj-tekst {
+    width: 100%;
+    text-align: left;
+  }
+  
+  #detalj-tittel {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  
+  #detalj-tekst {
+    font-size: 20px;
+    line-height: 1.45;
+  }
+  
+  #tom {
+    font-size: 18px;
+  }
+  
+  #ferdig,
+  #tilbake {
+    width: 100%;
+    min-height: 68px;
+    font-size: 18px;
+    font-family: inherit;
+    font-weight: 700;
+  }
+  
+  .meny .ikon {
+    padding: 6px 8px;
+  }
+  
+  .meny a {
+    font-size: 12px;
+  }
+  
+  .bunn {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  

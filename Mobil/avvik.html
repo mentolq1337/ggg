@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Avvik</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="book-jobb.css">
+  <link rel="stylesheet" href="avvik.css">
+</head>
+<body class="book-side">
+
+  <header class="book-topp">
+    <h1>Meld avvik</h1>
+  </header>
+
+  <main class="book-innhold">
+    <section class="sted">
+      <p class="kunde-navn">Bygg A</p>
+      <p class="kunde-adresse">Boligområdet Wola – trinn II</p>
+      <p id="valgt" class="kunde-adresse"></p>
+    </section>
+
+    <div class="kciuk">
+      <section id="steg-type">
+        <p class="liten-tittel">Hva er galt?</p>
+        <div class="valg" id="type-valg">
+            <button type="button">Skade</button>
+            <button type="button">Mangler</button>
+            <button type="button">Ikke stemmer</button>
+          </div>
+      </section>
+
+      <section id="steg-prioritet" hidden>
+        <p class="liten-tittel">Hvor viktig?</p>
+        <div class="valg valg-tre" id="prioritet-valg">
+          <button type="button">Lav</button>
+          <button type="button" class="aktiv">Normal</button>
+          <button type="button">Haster</button>
+        </div>
+      </section>
+
+      <section id="steg-send" hidden>
+        <button type="button" id="bilde-knapp">Legg til bilder</button>
+        <input type="file" id="bilder" accept="image/*" hidden>
+        <button type="button" class="notat-knapp">+ Mer</button>
+        <textarea id="notat" class="notat" placeholder="Skriv en kort beskjed …" hidden></textarea>
+        <p id="status" class="oppsummering" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <div class="bunn">
+    <div class="en-knapp">
+      <button type="button" class="knapp-avbryt" id="tilbake" hidden>Tilbake</button>
+      <button type="button" class="knapp-book" id="send" hidden>Send inn avvik</button>
+    </div>
+
+    <nav class="meny">
+      <a href="i-dag.html">
+        <span class="ikon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="5" width="16" height="16" rx="2"/>
+            <path d="M16 3v4M8 3v4M4 11h16M8 15h2v2H8z"/>
+          </svg>
+        </span>
+        I dag
+      </a>
+      <a href="kart.html">
+        <span class="ikon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/>
+            <path d="M9 4v13M15 7v13"/>
+          </svg>
+        </span>
+        Kart
+      </a>
+      <a href="avvik.html" class="aktiv">
+        <span class="ikon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4L2.5 20h19z"/>
+            <path d="M12 10v4M12 17v.01"/>
+          </svg>
+        </span>
+        Avvik
+      </a>
+      <a href="profil.html">
+        <span class="ikon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/>
+          </svg>
+        </span>
+        Profil
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    var steg = 'type';
+    var typeNavn = '';
+    var prioritetNavn = 'Normal';
+
+    function visSteg(navn) {
+      steg = navn;
+      document.getElementById('steg-type').hidden = navn !== 'type';
+      document.getElementById('steg-prioritet').hidden = navn !== 'prioritet';
+      document.getElementById('steg-send').hidden = navn !== 'send';
+      document.getElementById('tilbake').hidden = navn === 'type';
+      document.getElementById('send').hidden = navn !== 'send';
+      document.body.classList.toggle('med-tilbake', navn !== 'type');
+      document.body.classList.toggle('siste', navn === 'send');
+
+      var valgt = document.getElementById('valgt');
+      if (navn === 'type') valgt.textContent = '';
+      if (navn === 'prioritet') valgt.textContent = typeNavn;
+      if (navn === 'send') valgt.textContent = typeNavn + ' · ' + prioritetNavn;
+    }
+
+    document.querySelectorAll('#type-valg button').forEach(function (knapp) {
+      knapp.addEventListener('click', function () {
+        typeNavn = knapp.textContent;
+        visSteg('prioritet');
+      });
+    });
+
+    document.querySelectorAll('#prioritet-valg button').forEach(function (knapp) {
+      knapp.addEventListener('click', function () {
+        document.querySelectorAll('#prioritet-valg button').forEach(function (b) {
+          b.classList.remove('aktiv');
+        });
+        knapp.classList.add('aktiv');
+        prioritetNavn = knapp.textContent;
+        visSteg('send');
+      });
+    });
+
+    document.getElementById('tilbake').addEventListener('click', function () {
+      visSteg(steg === 'send' ? 'prioritet' : 'type');
+    });
+
+    document.getElementById('bilde-knapp').addEventListener('click', function () {
+      document.getElementById('bilder').click();
+    });
+
+    document.getElementById('bilder').addEventListener('change', function () {
+      var fil = this.files[0];
+      document.getElementById('bilde-knapp').textContent = fil ? fil.name : 'Legg til bilder';
+    });
+
+    document.querySelector('.notat-knapp').addEventListener('click', function () {
+      var felt = document.getElementById('notat');
+      felt.hidden = false;
+      felt.focus();
+    });
+
+    document.getElementById('send').addEventListener('click', function () {
+      var status = document.getElementById('status');
+      status.hidden = false;
+      status.classList.remove('feil');
+      status.textContent = 'Sendt: ' + typeNavn + ' · ' + prioritetNavn;
+    });
+
+    visSteg('type');
+  </script>
+
+</body>
+</html>

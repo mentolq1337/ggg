@@ -1,0 +1,391 @@
+/* ===== Book ny jobb ===== */
+
+.book-side {
+  background: #f5f7f7;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Toppen */
+.book-topp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px 8px;
+}
+
+.book-topp h1 {
+  font-size: 24px;
+}
+
+.tilbake {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: var(--hvit);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Innholdet (plass nederst så ingenting gjemmer seg bak knappene) */
+.book-innhold {
+  padding: 8px 16px 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.liten-tittel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+/* Kundekort (knapp) */
+.kunde-kort {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  background: var(--hvit);
+  border: none;
+  border-radius: 14px;
+  padding: 14px 16px;
+  text-align: left;
+  font-family: inherit;
+  color: var(--tekst);
+  cursor: pointer;
+}
+
+.kunde-ikon,
+.pil-ned {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kunde-ikon {
+  stroke: var(--gronn);
+}
+
+.pil-ned {
+  stroke: var(--tekst);
+}
+
+.kunde-tekst {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.kunde-navn {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.kunde-adresse {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* «Hva skal gjøres» – store trykk-knapper, 2 per rad */
+.valg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.valg button {
+  min-height: 52px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  background: var(--hvit);
+  color: var(--tekst);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.valg button.aktiv {
+  background: var(--gronn);
+  border-color: var(--gronn);
+  color: var(--hvit);
+  font-weight: 600;
+}
+
+/* Klokkeslett og varighet ved siden av hverandre */
+.to-kolonner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Dato-, tids- og varighetsfelt (fyller hele bredden) */
+.velger {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  background: var(--hvit);
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--tekst);
+}
+
+.velger:focus {
+  outline: none;
+  border-color: var(--gronn);
+}
+
+/* Notat */
+.notat-knapp {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--gronn);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.notat {
+  width: 100%;
+  min-height: 90px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+}
+
+/* Oppsummering og bekreftelse */
+.oppsummering {
+  background: #e6f4f2;
+  color: var(--gronn);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.oppsummering.feil {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.bekreftelse {
+  background: var(--gronn);
+  color: var(--hvit);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Fast bunn: knapper + meny */
+.bunn {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  background: var(--hvit);
+  border-top: 1px solid #e5e7eb;
+}
+
+.book-knapper {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+.knapp-avbryt {
+  min-height: 52px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  background: var(--hvit);
+  color: var(--tekst);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.knapp-book {
+  min-height: 52px;
+  border: none;
+  border-radius: 12px;
+  background: var(--gronn);
+  color: var(--hvit);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Menyen nederst med ikoner */
+.meny {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #e5e7eb;
+  padding: 8px 0 12px;
+}
+
+.meny a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.meny .ikon {
+  display: flex;
+  padding: 6px 20px;
+  border-radius: 16px;
+}
+
+.meny svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.meny a.aktiv {
+  color: var(--gronn);
+}
+
+.meny a.aktiv .ikon {
+  background: #e6f4f2;
+}
+
+/* Kundevelger (ark nederfra) */
+.ark-bakgrunn {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: flex-end;
+  z-index: 10;
+}
+
+.ark-bakgrunn[hidden] {
+  display: none;
+}
+
+.ark {
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: #f5f7f7;
+  border-radius: 20px 20px 0 0;
+  padding: 10px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ark-handtak {
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: #d1d5db;
+  align-self: center;
+}
+
+.ark-topp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ark-topp h2 {
+  font-size: 20px;
+}
+
+.ark-lukk {
+  background: none;
+  border: none;
+  color: var(--gronn);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.kunde-liste {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kunde-valg {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 60px;
+  background: var(--hvit);
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: left;
+  font-family: inherit;
+  color: var(--tekst);
+  cursor: pointer;
+}
+
+.kunde-valg:hover {
+  border-color: var(--gronn);
+}
+
+.ingen-treff {
+  font-size: 14px;
+  color: #6b7280;
+  padding: 8px 0;
+}
+
+.knapp-ny-kunde {
+  min-height: 52px;
+  border: 2px dashed var(--gronn);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--gronn);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ny-kunde-skjema {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ny-kunde-skjema[hidden] {
+  display: none;
+}
+
+.ny-feil {
+  color: #991b1b;
+  font-size: 13px;
+}
