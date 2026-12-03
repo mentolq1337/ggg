@@ -2,20 +2,6 @@
   box-sizing: border-box;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f6f6;
-  color: #16262a;
-  max-width: 430px;
-  margin: 0 auto;
-  padding: 20px 20px 100px 20px;
-}
-
-h1 {
-  font-size: 30px;
-  margin-bottom: 4px;
-}
-
 h2 {
   font-size: 13px;
   color: #66767b;
@@ -28,7 +14,7 @@ h2 {
   margin-top: 0;
 }
 
-/* Du */
+/* Kortet øverst med DU */
 .profilkort {
   display: flex;
   align-items: center;
@@ -57,7 +43,7 @@ h2 {
   justify-content: center;
 }
 
-/* innstillinger */
+/* Listene med innstillinger */
 .liste {
   background-color: white;
   border-radius: 18px;
@@ -103,54 +89,4 @@ h2 {
 #melding {
   text-align: center;
   color: #0b7a75;
-}
-
-/* Bunnmenyen */
-/* Bunnmenyen (samme som de andre sidene) */
-.meny {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  max-width: 420px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-around;
-  background-color: white;
-  border-top: 1px solid #e5e7eb;
-  padding: 8px 0 12px;
-}
-
-.meny a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  text-decoration: none;
-  color: #6b7280;
-  font-size: 13px;
-}
-
-.meny .ikon {
-  display: flex;
-  padding: 6px 20px;
-  border-radius: 16px;
-}
-
-.meny svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.meny a.aktiv {
-  color: #0b7a75;
-}
-
-.meny a.aktiv .ikon {
-  background-color: #e6f4f2;
 }
