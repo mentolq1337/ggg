@@ -1,103 +1,169 @@
 [hidden] {
-    display: none !important;
-  }
-  
-  body.book-side {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .book-topp {
-    justify-content: center;
-  }
-  
-  .book-topp h1 {
-    text-align: center;
-  }
-  
-  .book-innhold {
-    flex: 1;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    gap: 28px;
-    padding: 24px 20px calc(96px + env(safe-area-inset-bottom));
-  }
-  
-  .sted,
-  .kciuk,
-  .kciuk section {
-    width: 100%;
-  }
-  
-  .sted {
-    background: transparent;
-    padding: 0;
-  }
-  
-  .kciuk {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-  
-  .liten-tittel {
-    text-align: center;
-  }
-  
-  #type-valg,
-  #prioritet-valg {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  
-  .valg button,
-  #tilbake,
-  #send,
-  #bilde-knapp {
-    min-height: 64px;
-    font-size: 17px;
-    font-family: inherit;
-    font-weight: 600;
-  }
-  
-  #tilbake,
-  #send,
-  #bilde-knapp {
-    width: 100%;
-  }
-  
-  .valg button:focus-visible,
-  #tilbake:focus-visible,
-  #send:focus-visible,
-  #bilde-knapp:focus-visible {
-    outline: 3px solid var(--gronn);
-    outline-offset: 2px;
-  }
-  
-  #prioritet-valg button:nth-child(1).aktiv {
-    background: #4b5563;
-    border-color: #4b5563;
-    color: var(--hvit);
-  }
-  
-  #prioritet-valg button:nth-child(3).aktiv {
-    background: #b91c1c;
-    border-color: #b91c1c;
-    color: var(--hvit);
-  }
-  
-  #bilde-knapp {
-    border: 2px dashed var(--gronn);
-    border-radius: 12px;
-    background: var(--hvit);
-    color: var(--gronn);
-    cursor: pointer;
-  }
-  
-  .bunn {
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-  
+  display: none !important;
+}
+
+body.book-side {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-topp {
+  justify-content: center;
+}
+
+.book-topp h1 {
+  text-align: center;
+}
+
+.book-innhold {
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 28px;
+  padding: 24px 20px calc(96px + env(safe-area-inset-bottom));
+}
+
+.sted,
+.kciuk,
+.kciuk section {
+  width: 100%;
+}
+
+.sted {
+  background: transparent;
+  padding: 0;
+}
+
+.kciuk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.liten-tittel {
+  text-align: center;
+}
+
+#type-valg,
+#prioritet-valg {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.valg button,
+#tilbake,
+#send,
+#bilde-knapp {
+  min-height: 64px;
+  font-size: 17px;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+#tilbake,
+#send,
+#bilde-knapp {
+  width: 100%;
+}
+
+.valg button:focus-visible,
+#tilbake:focus-visible,
+#send:focus-visible,
+#bilde-knapp:focus-visible {
+  outline: 3px solid var(--gronn);
+  outline-offset: 2px;
+}
+
+#prioritet-valg button:nth-child(1).aktiv {
+  background: #4b5563;
+  border-color: #4b5563;
+  color: var(--hvit);
+}
+
+#prioritet-valg button:nth-child(3).aktiv {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: var(--hvit);
+}
+
+#bilde-knapp {
+  border: 2px dashed var(--gronn);
+  border-radius: 12px;
+  background: var(--hvit);
+  color: var(--gronn);
+  cursor: pointer;
+}
+
+.bunn {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ===== Beskjed med mikrofon ===== */
+.notat-boks {
+  position: relative;
+  width: 100%;
+}
+
+.notat-boks .notat {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px 64px 12px 12px;  /* plass til mikrofonen til høyre */
+  text-align: left;
+}
+
+.mikrofon-rund {
+  position: absolute;
+  right: 10px;
+  bottom: 34px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--gronn);
+  color: var(--hvit);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mikrofon-rund svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mikrofon-rund.lytter {
+  background: #b91c1c;
+  animation: puls 1.2s ease-in-out infinite;
+}
+
+@keyframes puls {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.5); }
+  50%      { box-shadow: 0 0 0 10px rgba(185, 28, 28, 0); }
+}
+
+.mikrofon-rund:disabled {
+  background: #e5e7eb;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.mikrofon-hint {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 6px;
+  min-height: 18px;
+}
+
+/* Mer plass nederst når både Tilbake og Send vises */
+body.siste .book-innhold {
+  padding-bottom: calc(220px + env(safe-area-inset-bottom));
+}
