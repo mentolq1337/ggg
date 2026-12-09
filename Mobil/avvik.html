@@ -44,7 +44,19 @@
         <button type="button" id="bilde-knapp">Legg til bilder</button>
         <input type="file" id="bilder" accept="image/*" hidden>
         <button type="button" class="notat-knapp">+ Mer</button>
-        <textarea id="notat" class="notat" placeholder="Skriv en kort beskjed …" hidden></textarea>
+
+        <!-- NYTT: beskjedfelt med mikrofon -->
+        <div id="notat-boks" class="notat-boks" hidden>
+          <textarea id="notat" class="notat" placeholder="Skriv eller trykk på mikrofonen …"></textarea>
+          <button type="button" id="mikrofon" class="mikrofon-rund" aria-label="Snakk inn beskjed">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3"/>
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
+            </svg>
+          </button>
+          <p id="mikrofon-tekst" class="mikrofon-hint"></p>
+        </div>
+
         <p id="status" class="oppsummering" hidden></p>
       </section>
     </div>
@@ -148,10 +160,11 @@
       document.getElementById('bilde-knapp').textContent = fil ? fil.name : 'Legg til bilder';
     });
 
+    // ENDRET: «+ Mer» viser nå beskjedfeltet med mikrofon
     document.querySelector('.notat-knapp').addEventListener('click', function () {
-      var felt = document.getElementById('notat');
-      felt.hidden = false;
-      felt.focus();
+      document.getElementById('notat-boks').hidden = false;
+      this.hidden = true;
+      document.getElementById('notat').focus();
     });
 
     document.getElementById('send').addEventListener('click', function () {
@@ -160,6 +173,50 @@
       status.classList.remove('feil');
       status.textContent = 'Sendt: ' + typeNavn + ' · ' + prioritetNavn;
     });
+
+    // ---------- NYTT: Tale til tekst ----------
+    var Tale = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var mikKnapp = document.getElementById('mikrofon');
+    var mikTekst = document.getElementById('mikrofon-tekst');
+    var lytter = false;
+    var gjenkjenning = null;
+
+    if (!Tale) {
+      mikKnapp.disabled = true;
+      mikTekst.textContent = 'Tale støttes ikke i denne nettleseren.';
+    } else {
+      gjenkjenning = new Tale();
+      gjenkjenning.lang = 'nb-NO';
+      gjenkjenning.interimResults = false;
+      gjenkjenning.continuous = false;
+
+      gjenkjenning.addEventListener('result', function (e) {
+        var tekst = e.results[0][0].transcript;
+        var felt = document.getElementById('notat');
+        felt.value = felt.value ? felt.value + ' ' + tekst : tekst;
+      });
+
+      gjenkjenning.addEventListener('end', function () {
+        lytter = false;
+        mikKnapp.classList.remove('lytter');
+        mikTekst.textContent = '';
+      });
+
+      gjenkjenning.addEventListener('error', function () {
+        mikTekst.textContent = 'Fikk ikke tak i mikrofonen.';
+      });
+
+      mikKnapp.addEventListener('click', function () {
+        if (lytter) {
+          gjenkjenning.stop();
+          return;
+        }
+        lytter = true;
+        mikKnapp.classList.add('lytter');
+        mikTekst.textContent = 'Lytter … trykk igjen for å stoppe.';
+        gjenkjenning.start();
+      });
+    }
 
     visSteg('type');
   </script>
