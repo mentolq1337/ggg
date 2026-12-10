@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Tilpasser siden til mobilskjermer -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Navnet på siden -->
+    <title>I dag | Byggflyt</title>
+
+    <!-- Kobler til CSS-filen for design -->
+    <link rel="stylesheet" href="i-dag.css">
+
+    <!-- Kobler til JavaScript-filen for funksjonalitet -->
+    <script src="i-dag.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Hovedinnholdet på I dag-siden -->
+    <main class="i-dag">
+
+        <!-- Øverste del av siden -->
+        <header class="topp">
+
+            <!-- Hilsen og dato -->
+            <div class="hilsen">
+                <h1 id="hilsen">God morgen, Ola!</h1>
+                <p id="dagens-dato">Mandag 23. november</p>
+            </div>
+
+<!-- Knapper for varsler og meldinger -->
+<div class="topp-knapper">
+
+    
+<!-- Varslingsbjelle -->
+<button type="button" class="ikon-knapp"
+        id="varsler" aria-label="Varsler">
+
+    <!-- Ikonet til varslingsbjellen -->
+    <svg width="20" height="20" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+
+    </svg>
+
+    <!-- Rød prikk som viser nye varsler -->
+    <span class="varsel-prikk"></span>
+
+</button>
+
+
+    <!-- Knapp som åpner innboksen -->
+    <a href="inboks.html" class="ikon-knapp"
+       aria-label="Meldinger">
+
+        <svg width="20" height="20" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m3 7 9 6 9-6"/>
+
+        </svg>
+
+    </a>
+
+</div>
+
+        </header>
+
+<!-- Oversikt over dagens oppgaver -->
+<section class="statistikk">
+
+    <!-- Totalt antall oppgaver -->
+    <div class="statistikk-kort">
+        <h2 id="antall-oppgaver">3</h2>
+        <p>Oppgaver</p>
+    </div>
+
+    <!-- Antall fullførte oppgaver -->
+    <div class="statistikk-kort fullfort">
+        <h2 id="antall-fullfort">1</h2>
+        <p>Fullført</p>
+    </div>
+
+    <!-- Antall gjenstående oppgaver -->
+    <div class="statistikk-kort">
+        <h2 id="antall-gjenstar">2</h2>
+        <p>Gjenstår</p>
+    </div>
+
+</section>
+
+<!-- Seksjon for dagens oppdrag -->
+<section class="oppdrag">
+
+    <!-- Overskrift og kartknapp -->
+    <div class="oppdrag-topp">
+
+        <h2>Oppdrag for dagen</h2>
+
+       
+<!-- Lenke til kartsiden -->
+<a href="kart.html" class="vis-kart">
+    Vis kart
+
+    <!-- Kartikon -->
+    <svg width="18" height="18"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+        <line x1="9" y1="3" x2="9" y2="18"/>
+        <line x1="15" y1="6" x2="15" y2="21"/>
+
+    </svg>
+
+</a>
+
+    </div>
+
+<!-- Pågående oppdrag -->
+<article class="oppdrag-kort pagaende">
+
+    <!-- Tidspunkt og status -->
+    <div class="kort-topp">
+        <span class="tidspunkt">08:00 – 11:00</span>
+        <span class="status">Pågående</span>
+    </div>
+
+    <!-- Navn på oppdraget og kunden -->
+    <h3>Maleoppdrag - Ole Pedersen</h3>
+
+    <!-- Adresse til oppdraget -->
+    <p class="adresse">
+
+        <!-- Stedsikon -->
+        <svg width="16" height="16"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 0 1 16 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+
+        </svg>
+
+        Kirkegata 25, Oslo
+
+    </p>
+
+<!-- Knapper for veibeskrivelse og kundekontakt -->
+<div class="oppdrag-knapper">
+
+    <!-- Veibeskrivelse -->
+    <button type="button" class="handling-knapp" id="veibeskrivelse">
+
+        <svg width="18" height="18" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+            <line x1="9" y1="3" x2="9" y2="18"/>
+            <line x1="15" y1="6" x2="15" y2="21"/>
+
+        </svg>
+
+        Veibeskrivelse
+    </button>
+
+    <!-- Ring kunden -->
+    <button type="button" class="handling-knapp" id="ring-kunden">
+
+        <svg width="18" height="18" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+                     19.79 19.79 0 0 1-8.63-3.07
+                     19.5 19.5 0 0 1-6-6
+                     19.79 19.79 0 0 1-3.07-8.67
+                     A2 2 0 0 1 4.11 2h3
+                     a2 2 0 0 1 2 1.72
+                     l.7 3.5-2.1 2.1
+                     a16 16 0 0 0 6 6
+                     l2.1-2.1 3.5.7
+                     A2 2 0 0 1 22 16.92z"/>
+
+        </svg>
+
+        Ring kunden
+    </button>
+
+</div>
+
+<!-- Knapp for å fullføre oppdraget -->
+<button type="button" class="ferdig-knapp" id="fullfor-oppdrag">
+
+    <!-- Hakeikon -->
+    <svg width="18" height="18" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <polyline points="5 12 9 16 19 6"/>
+
+    </svg>
+
+    Markér oppdrag som ferdig
+</button>
+
+</article>
+
+<!-- Planlagt oppdrag -->
+<article class="oppdrag-kort planlagt">
+
+    <!-- Tidspunkt og status -->
+    <div class="kort-topp">
+        <span class="tidspunkt">12:00 – 13:00</span>
+        <span class="status">Planlagt</span>
+    </div>
+
+    <!-- Navn på oppdraget og kunden -->
+    <h3>Befaring - Ole Brumm</h3>
+
+    <!-- Adresse til oppdraget -->
+    <p class="adresse">
+
+        <!-- Stedsikon -->
+        <svg width="16" height="16"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 0 1 16 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+
+        </svg>
+
+        Karl Johansgate 15, Oslo
+
+    </p>
+
+</article>
+
+</section>
+
+    </main>
+
+<!-- Navigasjonsmeny nederst i appen -->
+<div class="bunn">
+
+    <nav class="meny" aria-label="Hovedmeny">
+
+        <!-- I dag - aktiv side -->
+        <a href="i-dag.html" class="aktiv" aria-current="page">
+            <span class="ikon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="4" y="5" width="16" height="16" rx="2"/>
+                    <path d="M16 3v4M8 3v4M4 11h16M8 15h2v2H8z"/>
+                </svg>
+            </span>
+            I dag
+        </a>
+
+        <!-- Navigasjon til kartsiden -->
+        <a href="kart.html">
+            <span class="ikon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/>
+                    <path d="M9 4v13M15 7v13"/>
+                </svg>
+            </span>
+            Kart
+        </a>
+
+        <!-- Navigasjon til avvikssiden -->
+        <a href="avvik.html">
+            <span class="ikon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 4L2.5 20h19z"/>
+                    <path d="M12 10v4M12 17v.01"/>
+                </svg>
+            </span>
+            Avvik
+        </a>
+
+        <a href="inboks.html">
+            <span class="ikon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="M3 7l9 6 9-6"/>
+                </svg>
+            </span>
+            Innboks
+        </a>
+
+        <!-- Navigasjon til profilsiden -->
+        <a href="profil.html">
+            <span class="ikon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/>
+                </svg>
+            </span>
+            Profil
+        </a>
+
+    </nav>
+
+</div>
+
+<!-- Popup-vindu for varsler -->
+<dialog id="varsel-popup" class="popup">
+
+    <h2>Varsler</h2>
+
+    <!-- Første varsel -->
+    <div class="varsel">
+        <h3>Nytt oppdrag</h3>
+        <p>Du har fått et nytt oppdrag.</p>
+    </div>
+
+    <!-- Andre varsel -->
+    <div class="varsel">
+        <h3>Påminnelse</h3>
+        <p>Husk befaring kl. 12:00.</p>
+    </div>
+
+    <!-- Knapp for å lukke popup-vinduet -->
+    <button type="button" class="lukk-popup" id="lukk-varsler">
+        Lukk
+    </button>
+
+</dialog>
+
+<!-- Popup-vindu for å ringe kunden -->
+<dialog id="ring-popup" class="popup ring-popup">
+
+    <!-- Telefonikon -->
+    <div class="telefon-ikon">
+        <svg width="26" height="26" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+                     19.79 19.79 0 0 1-8.63-3.07
+                     19.5 19.5 0 0 1-6-6
+                     19.79 19.79 0 0 1-3.07-8.67
+                     A2 2 0 0 1 4.11 2h3
+                     a2 2 0 0 1 2 1.72
+                     l.7 3.5-2.1 2.1
+                     a16 16 0 0 0 6 6
+                     l2.1-2.1 3.5.7
+                     A2 2 0 0 1 22 16.92z"/>
+
+        </svg>
+    </div>
+
+    <h2 id="ring-tittel">Ring kunden</h2>
+
+    <p id="ring-tekst">Vil du ringe Ole Pedersen?</p>
+
+    <!-- Knapp for å simulere oppringing -->
+    <button type="button" class="lukk-popup" id="bekreft-ring">
+        Ring
+    </button>
+
+    <!-- Knapp for å lukke vinduet -->
+    <button type="button" class="avbryt-knapp" id="avbryt-ring">
+        Avbryt
+    </button>
+
+</dialog>
+
+</body>
+</html>

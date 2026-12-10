@@ -246,12 +246,12 @@
   gap: 4px;
   text-decoration: none;
   color: #6b7280;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .meny .ikon {
   display: flex;
-  padding: 6px 20px;
+  padding: 6px 8px;
   border-radius: 16px;
 }
 

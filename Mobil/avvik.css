@@ -9,7 +9,33 @@ body.book-side {
 }
 
 .book-topp {
+  position: relative;
   justify-content: center;
+}
+
+.bjelle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--hvit, #fff);
+  color: #087d83;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bjelle svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .book-topp h1 {

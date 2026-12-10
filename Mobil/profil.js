@@ -18,6 +18,7 @@ const oversettelser = {
     idag: "I dag",
     kart: "Kart",
     avvik: "Avvik",
+    innboks: "Innboks",
     pa: "På",
     av: "Av",
     lys: "Lys modus",
@@ -53,6 +54,7 @@ const oversettelser = {
     idag: "Today",
     kart: "Map",
     avvik: "Incidents",
+    innboks: "Inbox",
     pa: "On",
     av: "Off",
     lys: "Light mode",
@@ -88,6 +90,7 @@ const oversettelser = {
     idag: "Dzisiaj",
     kart: "Mapa",
     avvik: "Zgłoszenia",
+    innboks: "Skrzynka",
     pa: "Włączone",
     av: "Wyłączone",
     lys: "Tryb jasny",
@@ -123,6 +126,7 @@ const oversettelser = {
     idag: "Hoy",
     kart: "Mapa",
     avvik: "Incidencias",
+    innboks: "Bandeja",
     pa: "Activadas",
     av: "Desactivadas",
     lys: "Modo claro",
@@ -662,7 +666,7 @@ kobleKnapp("om-app", () => {
 
 // Utlogging
 loggUtKnapp.addEventListener("click", () => {
-  melding.textContent = tekst("loggetUt");
+  location.href = "index.html";
 });
 
 // Følger systemets tema

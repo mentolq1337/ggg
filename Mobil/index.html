@@ -42,7 +42,7 @@
 
       <div class="eller"><span>eller</span></div>
 
-      <button type="button" class="knapp-kant" onclick="location.href='i-dag.html'">
+      <button type="button" class="knapp-kant" onclick="visFaceId()">
         Logg inn med Face ID
       </button>
     </form>
@@ -51,7 +51,13 @@
   </main>
 
   <script>
-    function loggInn(event) {
+    function visFaceId() {
+      const feil = document.getElementById('feilmelding');
+      feil.textContent = 'Face ID er ikke tilgjengelig her. Logg inn med brukernavn.';
+      feil.hidden = false;
+    }
+
+    async function loggInn(event) {
       event.preventDefault();
 
       const brukernavn = document.getElementById('brukernavn').value.trim();
@@ -59,6 +65,19 @@
       const feil = document.getElementById('feilmelding');
 
       if (brukernavn === '' || passord === '') {
+        feil.textContent = 'Skriv inn både brukernavn og passord.';
+        feil.hidden = false;
+        return;
+      }
+
+      const svar = await fetch('/api/logg-inn', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ brukernavn, passord })
+      });
+
+      if (!svar.ok) {
+        feil.textContent = 'Feil brukernavn eller passord.';
         feil.hidden = false;
         return;
       }

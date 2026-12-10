@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kart</title>
+  <link rel="stylesheet" href="kart-i-felt/kart.css">
+  <script defer src="kart-i-felt/kart.js"></script>
+  <style>
+    .demomeny a {
+      flex: 1;
+      display: grid;
+      justify-items: center;
+      gap: 3px;
+      min-height: 48px;
+      color: #52676c;
+      font: 11px system-ui;
+      text-decoration: none;
+    }
+    .demomeny a.aktiv { color: #00695f; font-weight: 650; }
+    .demomeny a.aktiv svg { background: #dcf2ed; border-radius: 20px; }
+  </style>
+</head>
+<body class="demo">
+  <div class="telefon">
+    <main class="feltkart">
+      <header><h1>Kart</h1><p>Dagens arbeidssteder</p></header>
+      <div class="kartflate" aria-label="Illustrert kart over Trondheim">
+        <div class="kartlag"></div>
+        <small>Illustrert kart</small>
+      </div>
+      <section class="adressepanel" aria-label="Arbeidsadresser">
+        <div class="adressekort">
+          <small>Vises på kartet</small>
+          <div aria-live="polite"><h2></h2><p></p></div>
+        </div>
+        <button type="button" class="adresseliste-knapp" aria-expanded="false" aria-controls="adresser">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>
+          Dagens adresser
+          <span aria-hidden="true">⌄</span>
+        </button>
+        <div id="adresser" hidden></div>
+      </section>
+    </main>
+    <nav class="demomeny" aria-label="Hovedmeny">
+      <a href="i-dag.html">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+        I dag
+      </a>
+      <a href="kart.html" class="aktiv" aria-current="page">
+        <svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg>
+        Kart
+      </a>
+      <a href="avvik.html">
+        <svg viewBox="0 0 24 24"><path d="m10 4-8 14q-1 3 2 3h16q3 0 2-3L14 4q-2-3-4 0zM12 9v5m0 2v1"/></svg>
+        Avvik
+      </a>
+      <a href="inboks.html">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        Innboks
+      </a>
+      <a href="profil.html">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M3 21v-2q0-5 9-5t9 5v2"/></svg>
+        Profil
+      </a>
+    </nav>
+  </div>
+</body>
+</html>
