@@ -666,7 +666,9 @@ kobleKnapp("om-app", () => {
 
 // Utlogging
 loggUtKnapp.addEventListener("click", () => {
-  location.href = "index.html";
+  fetch("/api/logg-ut", { method: "POST" }).finally(() => {
+    location.href = "index.html";
+  });
 });
 
 // Følger systemets tema

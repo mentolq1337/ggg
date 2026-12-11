@@ -125,6 +125,7 @@
     </nav>
   </div>
 
+  <script src="innlogging.js"></script>
   <script>
     var steg = 'type';
     var typeNavn = '';
@@ -200,6 +201,10 @@
           notat: notat
         })
       }).then(function (svar) {
+        if (svar.status === 401) {
+          location.href = 'index.html';
+          return;
+        }
         if (!svar.ok) throw new Error('avvik');
         status.classList.remove('feil');
         status.textContent = 'Sendt: ' + typeNavn + ' · ' + prioritetNavn;
