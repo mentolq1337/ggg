@@ -33,6 +33,7 @@ h2 {
 .avatar {
   width: 60px;
   height: 60px;
+  flex-shrink: 0;
   border-radius: 50%;
   background-color: #e3f1ef;
   color: #0b7a75;
@@ -63,6 +64,7 @@ h2 {
   text-decoration: none;
   text-align: left;
   cursor: pointer;
+  gap: 12px;
 }
 
 .liste a:last-child,
@@ -72,6 +74,16 @@ h2 {
 
 .liste span {
   color: #66767b;
+}
+
+.liste .liste-tittel {
+  color: inherit;
+}
+
+#sprak-verdi,
+#tema-verdi,
+#varsler-verdi {
+  text-align: right;
 }
 
 /* Logg ut */
@@ -89,4 +101,175 @@ h2 {
 #melding {
   text-align: center;
   color: #0b7a75;
+}
+
+/* Popup-vinduer */
+.profil-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: calc(100% - 40px);
+  max-width: 380px;
+  max-height: 80dvh;
+  overflow-y: auto;
+  border: none;
+  border-radius: 20px;
+  padding: 24px;
+  background: #ffffff;
+  color: #192b33;
+  box-sizing: border-box;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.profil-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.dialog-topp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dialog-topp h2 {
+  margin: 0;
+  font-size: 20px;
+  text-transform: none;
+  color: inherit;
+}
+
+#lukk-dialog {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Språkvalg og temavalg */
+.dialog-valg {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #dddddd;
+  cursor: pointer;
+}
+
+.dialog-valg input {
+  accent-color: #087f79;
+}
+
+/* Profilopplysninger */
+.dialog-felt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.dialog-felt input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+  font-size: 16px;
+  background: transparent;
+  color: inherit;
+}
+
+/* Lagre-knapp */
+.dialog-lagre {
+  width: 100%;
+  padding: 14px;
+  margin-top: 16px;
+  background: #087f79;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#dialog-innhold p {
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+#dialog-innhold h3 {
+  margin-top: 20px;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+/* Mørkemodus */
+html.dark {
+  color-scheme: dark;
+  background: #121212;
+}
+
+html.dark body.book-side,
+html.dark .book-topp,
+html.dark .book-innhold {
+  background: #121212;
+  color: #f1f1f1;
+}
+
+html.dark .profilkort,
+html.dark .liste,
+html.dark .liste a,
+html.dark .liste button,
+html.dark .bunn,
+html.dark .meny,
+html.dark .profil-dialog {
+  background: #242424;
+  color: #f1f1f1;
+  border-color: #404040;
+}
+
+html.dark h1,
+html.dark strong {
+  color: #f1f1f1;
+}
+
+html.dark h2,
+html.dark small,
+html.dark .undertekst,
+html.dark .liste span,
+html.dark .meny a {
+  color: #b5b5b5;
+}
+
+html.dark .liste .liste-tittel {
+  color: inherit;
+}
+
+html.dark .dialog-topp h2 {
+  color: inherit;
+}
+
+html.dark .avatar,
+html.dark .meny .aktiv .ikon {
+  background: #16443f;
+  color: #81d8cc;
+}
+
+html.dark .meny .aktiv {
+  color: #81d8cc;
+}
+
+html.dark .dialog-valg,
+html.dark .dialog-felt input {
+  border-color: #404040;
+}
+
+html.dark #melding {
+  color: #81d8cc;
+}
+
+html.dark .logg-ut {
+  color: #ff7770;
 }
