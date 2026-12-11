@@ -82,25 +82,21 @@
 
   <script src="innlogging.js"></script>
   <script>
-    var meldinger = [
-      {
-        fra: 'Sjefen',
-        tittel: 'Sjekk bygg A',
-        tekst: 'Sjekk badet i bygg A før klokka 14. Si ifra når det er gjort.'
-      },
-      {
-        fra: 'Oppgave',
-        tittel: 'Ikke strammet',
-        tekst: 'Listene i gangen er ikke strammet. Fest dem i dag.'
-      },
-      {
-        fra: 'Oppgave',
-        tittel: 'Mangler deler',
-        tekst: 'Det mangler deler på kjøkkenet i bygg A. Bestill dem før du drar.'
-      }
-    ];
-
+    var meldinger = [];
     var valgt = -1;
+
+    function hentMeldinger() {
+      return fetch('/api/meldinger').then(function (svar) {
+        if (svar.status === 401) {
+          location.href = 'index.html';
+          return [];
+        }
+        return svar.json();
+      }).then(function (rader) {
+        meldinger = rader;
+        tegn();
+      });
+    }
 
     function tegn() {
       var liste = document.getElementById('meldinger');
@@ -142,6 +138,7 @@
       document.getElementById('detalj-fra').textContent = meldinger[i].fra;
       document.getElementById('detalj-tittel').textContent = meldinger[i].tittel;
       document.getElementById('detalj-tekst').textContent = meldinger[i].tekst;
+      fetch('/api/meldinger/' + meldinger[i].id + '/lest', { method: 'POST' });
     }
 
     document.getElementById('tilbake').addEventListener('click', function () {
@@ -151,13 +148,16 @@
     });
 
     document.getElementById('ferdig').addEventListener('click', function () {
-      if (valgt > -1) meldinger[valgt].gjort = true;
-      document.getElementById('detalj').hidden = true;
-      document.getElementById('liste').hidden = false;
-      tegn();
+      if (valgt < 0) return;
+      fetch('/api/meldinger/' + meldinger[valgt].id + '/ferdig', { method: 'POST' })
+        .then(function () { return hentMeldinger(); })
+        .then(function () {
+          document.getElementById('detalj').hidden = true;
+          document.getElementById('liste').hidden = false;
+        });
     });
 
-    tegn();
+    hentMeldinger();
   </script>
 
 </body>

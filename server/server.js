@@ -33,6 +33,24 @@ db.exec(`
     bruker_id INTEGER NOT NULL,
     opprettet TEXT NOT NULL
   );
+
+  CREATE TABLE IF NOT EXISTS oppdrag (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    tittel TEXT NOT NULL,
+    adresse TEXT NOT NULL,
+    tid TEXT NOT NULL,
+    status TEXT NOT NULL,
+    kunde TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS meldinger (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    fra TEXT NOT NULL,
+    tittel TEXT NOT NULL,
+    tekst TEXT NOT NULL,
+    ulest INTEGER NOT NULL DEFAULT 1,
+    gjort INTEGER NOT NULL DEFAULT 0
+  );
 `);
 
 const kolonner = db.prepare("PRAGMA table_info(avvik)").all();
@@ -45,6 +63,26 @@ if (finnes.antall === 0) {
   db.prepare(
     "INSERT INTO brukere (brukernavn, passord, navn) VALUES (?, ?, ?)"
   ).run("admin", "admin", "Admin");
+}
+
+const tommeOppdrag = db.prepare("SELECT COUNT(*) AS antall FROM oppdrag").get();
+if (tommeOppdrag.antall === 0) {
+  const leggOppdrag = db.prepare(
+    "INSERT INTO oppdrag (tittel, adresse, tid, status, kunde) VALUES (?, ?, ?, ?, ?)"
+  );
+  leggOppdrag.run("Maling - Kari Nilsen", "Storgata 1, Oslo", "07:00 – 08:00", "Ferdig", "Kari Nilsen");
+  leggOppdrag.run("Maleoppdrag - Ole Pedersen", "Kirkegata 25, Oslo", "08:00 – 11:00", "Pågående", "Ole Pedersen");
+  leggOppdrag.run("Befaring - Ole Brumm", "Karl Johansgate 15, Oslo", "12:00 – 13:00", "Planlagt", "Ole Brumm");
+}
+
+const tommeMeldinger = db.prepare("SELECT COUNT(*) AS antall FROM meldinger").get();
+if (tommeMeldinger.antall === 0) {
+  const leggMelding = db.prepare(
+    "INSERT INTO meldinger (fra, tittel, tekst, ulest, gjort) VALUES (?, ?, ?, ?, ?)"
+  );
+  leggMelding.run("Sjefen", "Sjekk bygg A", "Sjekk badet i bygg A før klokka 14. Si ifra når det er gjort.", 1, 0);
+  leggMelding.run("Oppgave", "Ikke strammet", "Listene i gangen er ikke strammet. Fest dem i dag.", 1, 0);
+  leggMelding.run("Oppgave", "Mangler deler", "Det mangler deler på kjøkkenet i bygg A. Bestill dem før du drar.", 1, 0);
 }
 
 function lesCookie(req, navn) {
@@ -175,6 +213,68 @@ app.post("/api/avvik", krevInnlogging, (req, res) => {
       navn: req.bruker.navn
     }
   });
+});
+
+app.get("/api/oppdrag", krevInnlogging, (req, res) => {
+  const rader = db
+    .prepare("SELECT id, tittel, adresse, tid, status, kunde FROM oppdrag ORDER BY id")
+    .all();
+  res.json(rader);
+});
+
+app.post("/api/oppdrag/:id/ferdig", krevInnlogging, (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) {
+    res.status(400).json({ ok: false });
+    return;
+  }
+  const resultat = db
+    .prepare("UPDATE oppdrag SET status = 'Ferdig' WHERE id = ? AND status != 'Ferdig'")
+    .run(id);
+  if (resultat.changes === 0) {
+    res.status(404).json({ ok: false });
+    return;
+  }
+  res.json({ ok: true });
+});
+
+app.get("/api/meldinger", krevInnlogging, (req, res) => {
+  const rader = db
+    .prepare("SELECT id, fra, tittel, tekst, ulest, gjort FROM meldinger ORDER BY id")
+    .all()
+    .map((rad) => ({
+      id: rad.id,
+      fra: rad.fra,
+      tittel: rad.tittel,
+      tekst: rad.tekst,
+      ulest: rad.ulest === 1,
+      gjort: rad.gjort === 1
+    }));
+  res.json(rader);
+});
+
+app.post("/api/meldinger/:id/lest", krevInnlogging, (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) {
+    res.status(400).json({ ok: false });
+    return;
+  }
+  db.prepare("UPDATE meldinger SET ulest = 0 WHERE id = ?").run(id);
+  res.json({ ok: true });
+});
+
+app.post("/api/meldinger/:id/ferdig", krevInnlogging, (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) {
+    res.status(400).json({ ok: false });
+    return;
+  }
+  const resultat = db.prepare("UPDATE meldinger SET gjort = 1, ulest = 0 WHERE id = ?").run(id);
+  if (resultat.changes === 0) {
+    res.status(404).json({ ok: false });
+    return;
+  }
+  res.json({ ok: true });
 });
 
 app.listen(port, () => {

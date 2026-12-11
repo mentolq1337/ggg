@@ -41,98 +41,106 @@ if (time >= 5 && time < 12) {
     hilsen = "God natt";
 }
 
-// Viser riktig hilsen på siden
-document.getElementById("hilsen").textContent = hilsen + ", Ola!";
+fetch("/api/meg").then(function (svar) {
+    if (!svar.ok) return null;
+    return svar.json();
+}).then(function (data) {
+    const navn = data && data.bruker ? data.bruker.navn : "Ola";
+    document.getElementById("hilsen").textContent = hilsen + ", " + navn + "!";
+});
 
-// =========================
-// FULLFØR OPPDRAG
-// =========================
-
-// Henter knappen for å fullføre oppdraget
-const ferdigKnapp = document.getElementById("fullfor-oppdrag");
-
-// Henter tallene fra statistikkortene
+const antallOppgaver = document.getElementById("antall-oppgaver");
 const antallFullfort = document.getElementById("antall-fullfort");
 const antallGjenstar = document.getElementById("antall-gjenstar");
-
-// Kjører når brukeren trykker på knappen
-ferdigKnapp.addEventListener("click", function () {
-
-    // Finner oppdragskortet som knappen tilhører
-    const oppdrag = ferdigKnapp.closest(".oppdrag-kort");
-
-    // Skjuler det fullførte oppdraget
-    oppdrag.hidden = true;
-
-    // Øker antall fullførte oppgaver med 1
-    antallFullfort.textContent = Number(antallFullfort.textContent) + 1;
-
-    // Reduserer antall gjenstående oppgaver med 1
-    antallGjenstar.textContent = Number(antallGjenstar.textContent) - 1;
-
-});
-
-// =========================
-// VEIBESKRIVELSE
-// =========================
-
-// Henter knappen for veibeskrivelse
-const veibeskrivelse = document.getElementById("veibeskrivelse");
-
-// Åpner Google Maps når brukeren trykker på knappen
-veibeskrivelse.addEventListener("click", function () {
-
-    // Adressen til oppdraget
-    const adresse = "Kirkegata 25, Oslo";
-
-    // Åpner veibeskrivelse i en ny fane
-    window.open(
-        "https://www.google.com/maps/dir/?api=1&destination="
-        + encodeURIComponent(adresse),
-        "_blank"
-    );
-
-});
-
-
-
-// =========================
-// RING KUNDEN
-// =========================
-
-// Henter knappene og popup-vinduet
-const ringKunden = document.getElementById("ring-kunden");
+const oppdragListe = document.getElementById("oppdrag-liste");
 const ringPopup = document.getElementById("ring-popup");
 const bekreftRing = document.getElementById("bekreft-ring");
 const avbrytRing = document.getElementById("avbryt-ring");
+let valgtKunde = "";
 
-// Åpner popup-vinduet
-ringKunden.addEventListener("click", function () {
+function tegnOppdrag(rader) {
+    const ferdige = rader.filter(function (rad) { return rad.status === "Ferdig"; });
+    antallOppgaver.textContent = String(rader.length);
+    antallFullfort.textContent = String(ferdige.length);
+    antallGjenstar.textContent = String(rader.length - ferdige.length);
+    oppdragListe.innerHTML = "";
 
-    // Tilbakestiller teksten hver gang vinduet åpnes
-    document.getElementById("ring-tittel").textContent = "Ring kunden";
-    document.getElementById("ring-tekst").textContent = "Vil du ringe Ole Pedersen?";
+    rader.filter(function (rad) { return rad.status !== "Ferdig"; }).forEach(function (rad) {
+        const kort = document.createElement("article");
+        kort.className = "oppdrag-kort " + (rad.status === "Pågående" ? "pagaende" : "planlagt");
+        kort.innerHTML =
+            '<div class="kort-topp"><span class="tidspunkt"></span><span class="status"></span></div>' +
+            "<h3></h3>" +
+            '<p class="adresse"></p>' +
+            '<div class="oppdrag-knapper">' +
+            '<button type="button" class="handling-knapp kart-knapp">Veibeskrivelse</button>' +
+            '<button type="button" class="handling-knapp ring-knapp">Ring kunden</button>' +
+            "</div>" +
+            '<button type="button" class="ferdig-knapp">Markér oppdrag som ferdig</button>';
+        kort.querySelector(".tidspunkt").textContent = rad.tid;
+        kort.querySelector(".status").textContent = rad.status;
+        kort.querySelector("h3").textContent = rad.tittel;
+        kort.querySelector(".adresse").textContent = rad.adresse;
+        kort.dataset.id = String(rad.id);
+        kort.dataset.adresse = rad.adresse;
+        kort.dataset.kunde = rad.kunde;
+        oppdragListe.appendChild(kort);
+    });
+}
 
-    bekreftRing.hidden = false;
-    avbrytRing.textContent = "Avbryt";
+function hentOppdrag() {
+    return fetch("/api/oppdrag").then(function (svar) {
+        if (svar.status === 401) {
+            location.href = "index.html";
+            return [];
+        }
+        return svar.json();
+    }).then(function (rader) {
+        tegnOppdrag(rader);
+    });
+}
 
-    ringPopup.showModal();
+oppdragListe.addEventListener("click", function (event) {
+    const kort = event.target.closest(".oppdrag-kort");
+    if (!kort) return;
+
+    if (event.target.closest(".kart-knapp")) {
+        window.open(
+            "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(kort.dataset.adresse),
+            "_blank"
+        );
+        return;
+    }
+
+    if (event.target.closest(".ring-knapp")) {
+        valgtKunde = kort.dataset.kunde;
+        document.getElementById("ring-tittel").textContent = "Ring kunden";
+        document.getElementById("ring-tekst").textContent = "Vil du ringe " + valgtKunde + "?";
+        bekreftRing.hidden = false;
+        avbrytRing.textContent = "Avbryt";
+        ringPopup.showModal();
+        return;
+    }
+
+    if (event.target.closest(".ferdig-knapp")) {
+        fetch("/api/oppdrag/" + kort.dataset.id + "/ferdig", { method: "POST" }).then(function () {
+            hentOppdrag();
+        });
+    }
 });
 
-// Simulerer en oppringing
 bekreftRing.addEventListener("click", function () {
-
-    document.getElementById("ring-tittel").textContent = "Ringer Ole Pedersen...";
+    document.getElementById("ring-tittel").textContent = "Ringer " + valgtKunde + "...";
     document.getElementById("ring-tekst").textContent = "Simulert oppringing";
-
     bekreftRing.hidden = true;
     avbrytRing.textContent = "Avslutt";
 });
 
-// Lukker popup-vinduet
 avbrytRing.addEventListener("click", function () {
     ringPopup.close();
 });
+
+hentOppdrag();
 
 
 
