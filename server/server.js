@@ -23,6 +23,9 @@ export function createApp(db, origin) {
     res.sendFile(path.join(import.meta.dirname, "node_modules/@simplewebauthn/browser/dist/bundle/index.umd.min.js"));
   });
   app.use(express.static(path.join(import.meta.dirname, "../Mobil")));
+  // Original inbox markup uses both spellings.
+  app.get("/innboks.html", (req, res) => res.redirect("/inboks.html"));
+  app.get("/innboks.css", (req, res) => res.redirect("/inboks.css"));
   const api = express.Router();
   app.use("/api", api);
   api.use((req, res, next) => {

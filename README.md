@@ -18,32 +18,23 @@ kjør `PORT=3001 npm start` og åpne `http://localhost:3001` i stedet.
 `ExperimentalWarning` for `node:sqlite` på Node 22 er forventet.
 
 En ny lokal demodatabase får `admin` / `admin`, noen oppdrag på første
-oppstartsdag og en melding. **Bytt passord i Profil før deling.** Det er
+oppstartsdag og en melding. **Ikke del demokontoen offentlig.** Det er
 også mulig å sette `ADMIN_PASSWORD` (10–128 tegn) via miljøet før første
 oppstart for å opprette en tom database uten demodata. Variabelen endrer
 ikke et eksisterende passord.
 
-## Test arbeidsflyten
+## Mobilklienten
 
-1. Velg **Profil → Ny ansatt** som administrator. Bruk en egen konto for
-   hver ansatt. Den ansatte kan endre passord og registrere en passnøkkel.
-2. Velg dato i **I dag** og trykk **Book ny jobb**. Velg eller opprett en
-   kunde, og velg hvem som skal gjøre jobben. Administratoren kan bytte
-   mellom egne og ansattes arbeidsplaner. Den tildelte ansatte får en melding.
-3. Logg inn som den ansatte i et annet nettleservindu med egen økt. Velg
-   oppdraget. **Kart** viser dagens adresser; kart og veibeskrivelse åpnes
-   i Google Maps først ved trykk. Telefonlenker krever registrert nummer.
-4. Meld et **Avvik**, eventuelt med ett JPEG- eller PNG-bilde på inntil
-   10 MiB. Bildet roteres, skaleres og kodes om til JPEG uten EXIF/GPS.
-   Administratoren får en melding og kan lukke avviket i **Historikk**.
-   Den ansatte får beskjed når avviket er lukket.
-5. **Innboks** viser egne meldinger og arkiv. Administrator kan sende
-   meldinger. Varsler er indikatorer i appen, ikke push-varsler fra telefonen.
+`Mobil` er uendret fra `4970c13`. Innlogging, utlogging, dagens oppdrag,
+meldingsstatus og innsending av avvik bruker API-et. Avviksskjemaet sender
+bare type, prioritet og notat for «Bygg A – Boligområdet Wola – trinn II».
+Å velge et bilde i dette skjemaet laster ikke opp filen.
 
-Kunderegisteret er felles for innloggede brukere. Ansatte ser egne oppdrag,
-meldinger og avvik. Kun den oppdraget er tildelt kan markere det ferdig.
-Språk og utseende gjelder profilsiden. Talegjenkjenning og passnøkler
-avhenger av nettleser og enhet. Biometri behandles på enheten.
+Kart og booking er demonstrasjoner, og profilinnstillinger lagres i
+nettleseren. API-et har i tillegg støtte for passnøkler, profilendringer,
+brukeradministrasjon, booking, tildeling, sending av meldinger, bilder og
+avvikshistorikk. Disse funksjonene har ikke kontroller i den opprinnelige
+mobilklienten. Bruk `npm test` for å teste API-et.
 
 ## Data og oppgradering
 

@@ -1,7 +1,7 @@
 import multer from "multer";
 import sharp from "sharp";
 import { admin } from "./auth.js";
-import { transaction } from "./database.js";
+import { createSite, transaction } from "./database.js";
 import { ApiError, check, choice, found, id, text } from "./validation.js";
 import { notify } from "./work.js";
 
@@ -15,6 +15,14 @@ const reports = `SELECT a.id,a.arbeidssted_id AS kunde_id,s.navn AS kunde,s.adre
 
 function format(row) {
   return { ...row, har_bilde: !!row.har_bilde, ferdig: !!row.ferdig };
+}
+
+// The original avvik.html shows one fixed site and posts no kunde_id.
+function originalSite(db) {
+  const name = "Bygg A";
+  const address = "Boligområdet Wola – trinn II";
+  const site = db.prepare("SELECT id FROM arbeidssted WHERE navn=? AND adresse=?").get(name, address);
+  return site?.id ?? createSite(db, name, address);
 }
 
 async function photo(file) {
@@ -50,13 +58,14 @@ export function incidents(api, db) {
     const type = choice(b.type, types);
     const priority = choice(b.prioritet, ["Lav", "Normal", "Haster"]);
     const note = text(b.notat, 2000, true);
-    const site = id(b.kunde_id);
-    found(db.prepare("SELECT id FROM arbeidssted WHERE id=?").get(site));
+    const originalForm = req.is("application/json") && !Object.hasOwn(b, "kunde_id");
+    const site = originalForm ? null : id(b.kunde_id);
+    if (site !== null) found(db.prepare("SELECT id FROM arbeidssted WHERE id=?").get(site));
     check(!("bilde" in b), "Bildet må sendes som fil.");
     const image = req.file && await photo(req.file);
     const avvik = transaction(db, () => {
       const result = db.prepare(`INSERT INTO avvik(arbeidssted_id,meldt_av,type,prioritet,notat,opprettet)
-        VALUES(?,?,?,?,?,?)`).run(site, req.bruker.id, type, priority, note, new Date().toISOString());
+        VALUES(?,?,?,?,?,?)`).run(site ?? originalSite(db), req.bruker.id, type, priority, note, new Date().toISOString());
       const reportId = result.lastInsertRowid;
       if (image) {
         db.prepare("INSERT INTO avviksbilde(avvik_id,medietype,innhold) VALUES(?,'image/jpeg',?)")

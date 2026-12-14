@@ -22,6 +22,7 @@ async function setup(t, filename = ":memory:") {
   const db = await openDatabase(filename);
   const server = createApp(db, new URL("http://localhost:3000")).listen(0, "127.0.0.1");
   await once(server, "listening");
+  const base = `http://127.0.0.1:${server.address().port}`;
   t.after(async () => {
     await new Promise(resolve => server.close(resolve));
     db.close();
@@ -34,7 +35,7 @@ async function setup(t, filename = ":memory:") {
         headers["Content-Type"] = "application/json";
         body = JSON.stringify(body);
       }
-      const res = await fetch(`http://127.0.0.1:${server.address().port}/api${path}`, { method, body, headers });
+      const res = await fetch(`${base}/api${path}`, { method, body, headers });
       assert.equal(res.status, status, `${method} ${path} returned ${res.status}, expected ${status}`);
       const session = res.headers.getSetCookie().find(v => v.startsWith("sesjon="));
       if (session) cookie = session.split(";")[0];
@@ -44,8 +45,24 @@ async function setup(t, filename = ":memory:") {
   }
   const admin = client();
   await admin("/logg-inn", demo);
-  return { db, client, admin };
+  return { db, client, admin, base };
 }
+
+test("original mobile inbox links and fixed-site incident form work unchanged", async t => {
+  const { base, admin } = await setup(t);
+  for (const ext of ["html", "css"]) {
+    const res = await fetch(`${base}/innboks.${ext}`);
+    assert.equal(res.status, 200);
+    assert.equal(res.url, `${base}/inboks.${ext}`);
+    await res.text();
+  }
+  const form = { type: "Skade", prioritet: "Normal", notat: "Test" };
+  const { avvik } = await admin("/avvik", form, 201);
+  assert.equal(avvik.kunde, "Bygg A");
+  assert.equal(avvik.adresse, "Boligområdet Wola – trinn II");
+  assert.equal((await admin("/avvik", form, 201)).avvik.kunde_id, avvik.kunde_id);
+  await admin("/avvik", { ...form, kunde_id: null }, 400);
+});
 
 test("migrate the original server including historical reports, jobs and inbox exactly once", async t => {
   const filename = databasePath(t);
