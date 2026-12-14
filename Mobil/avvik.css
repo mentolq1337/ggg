@@ -44,33 +44,54 @@ body.book-side {
 
 .book-innhold {
   flex: 1;
-  justify-content: center;
-  align-items: center;
   text-align: center;
-  gap: 28px;
-  padding: 24px 20px calc(96px + env(safe-area-inset-bottom));
+  gap: 18px;
+  padding: 20px 16px calc(100px + env(safe-area-inset-bottom));
+  overflow-wrap: anywhere;
 }
 
-.sted,
-.kciuk,
-.kciuk section {
-  width: 100%;
+#registrering {
+  min-width: 0;
+  border: 0;
 }
 
-.sted {
-  background: transparent;
-  padding: 0;
+#registrering section,
+#registrering .oppsummering,
+#steg-send label {
+  margin-top: 16px;
 }
 
-.kciuk {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
+#valgt {
+  font-weight: 600;
+  color: var(--gronn);
 }
 
-.liten-tittel {
-  text-align: center;
+#valgt:not(:empty),
+.kunde-adresse:not(:empty) {
+  margin-top: 6px;
+}
+
+.liten-tittel,
+.notat,
+.velger,
+.notat-knapp {
+  display: block;
+  font-size: 16px;
+}
+
+.notat-knapp {
+  min-height: 48px;
+  margin: auto;
+}
+
+#visning button {
+  min-height: 52px;
+  font-size: 16px;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
 }
 
 #type-valg,
@@ -83,7 +104,7 @@ body.book-side {
 #tilbake,
 #send,
 #bilde-knapp {
-  min-height: 64px;
+  min-height: 58px;
   font-size: 17px;
   font-family: inherit;
   font-weight: 600;
@@ -121,10 +142,16 @@ body.book-side {
   background: var(--hvit);
   color: var(--gronn);
   cursor: pointer;
+  overflow-wrap: anywhere;
+  padding: 8px;
 }
 
 .bunn {
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+.book-knapper:not(:has(#send:not([hidden]))) {
+  grid-template-columns: 1fr;
 }
 
 /* ===== Beskjed med mikrofon ===== */
@@ -143,7 +170,7 @@ body.book-side {
 .mikrofon-rund {
   position: absolute;
   right: 10px;
-  bottom: 34px;
+  top: 10px;
   width: 48px;
   height: 48px;
   border: none;
@@ -189,7 +216,57 @@ body.book-side {
   min-height: 18px;
 }
 
-/* Mer plass nederst når både Tilbake og Send vises */
-body.siste .book-innhold {
-  padding-bottom: calc(220px + env(safe-area-inset-bottom));
+body.med-tilbake .book-innhold {
+  padding-bottom: calc(182px + env(safe-area-inset-bottom));
+}
+
+#avvik-liste {
+  display: grid;
+  gap: 12px;
+}
+
+#avvik-liste article {
+  min-width: 0;
+  background: var(--hvit);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: left;
+  line-height: 1.45;
+}
+
+#avvik-liste h2 {
+  font-size: 17px;
+}
+
+.merke {
+  float: right;
+  margin-left: 8px;
+  background: #e6f4f2;
+  color: var(--gronn);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+.historikk-notat {
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
+
+#avvik-liste img {
+  display: block;
+  width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.book-innhold .knapp-avbryt {
+  width: 100%;
+  margin-top: 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--gronn);
 }
