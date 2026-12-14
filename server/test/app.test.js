@@ -79,6 +79,36 @@ test("migrate the original server including historical reports, jobs and inbox e
   assert.equal((await admin("/meldinger"))[0].gjort, true);
 });
 
+test("an unsupported legacy record rolls back the whole upgrade", async t => {
+  const filename = databasePath(t);
+  const old = new DatabaseSync(filename);
+  old.exec(`
+    CREATE TABLE brukere(id INTEGER PRIMARY KEY,brukernavn TEXT,passord TEXT,navn TEXT);
+    INSERT INTO brukere VALUES(1,'admin','admin','Admin');
+    CREATE TABLE avvik(id INTEGER PRIMARY KEY,type TEXT,prioritet TEXT,notat TEXT,opprettet TEXT);
+    INSERT INTO avvik VALUES(1,'Custom','Lav','keep me','2026-02-01');
+  `);
+  old.close();
+  await assert.rejects(openDatabase(filename), /CHECK constraint/);
+  const restored = new DatabaseSync(filename);
+  assert.equal(restored.prepare("PRAGMA user_version").get().user_version, 0);
+  assert.equal(restored.prepare("SELECT notat FROM avvik").get().notat, "keep me");
+  assert.equal(restored.prepare("SELECT navn FROM brukere").get().navn, "Admin");
+  restored.close();
+});
+
+test("an explicit initial password creates a clean database and is not reapplied on restart", async t => {
+  const filename = databasePath(t);
+  const db = await openDatabase(filename, "local-fixture");
+  const first = db.prepare("SELECT passordhash FROM bruker").get().passordhash;
+  assert.equal(db.prepare("SELECT count(*) n FROM jobb").get().n, 0);
+  assert.equal(db.prepare("SELECT count(*) n FROM melding").get().n, 0);
+  db.close();
+  const reopened = await openDatabase(filename, "different-fixture");
+  assert.equal(reopened.prepare("SELECT passordhash FROM bruker").get().passordhash, first);
+  reopened.close();
+});
+
 test("v1 team schema retains old categories, attachments and links", async t => {
   const filename = databasePath(t);
   const old = new DatabaseSync(filename);
