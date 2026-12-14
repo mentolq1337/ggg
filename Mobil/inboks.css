@@ -19,10 +19,9 @@
   
   .book-innhold {
     flex: 1;
-    justify-content: center;
-    align-items: center;
-    gap: 22px;
-    padding: 24px 20px calc(96px + env(safe-area-inset-bottom));
+    gap: 16px;
+    padding: 24px 16px calc(100px + env(safe-area-inset-bottom));
+    overflow-wrap: anywhere;
   }
   
   .liten-tittel {
@@ -35,6 +34,53 @@
   .meldinger {
     width: 100%;
   }
+
+  #liste,
+  #skriv,
+  #skjema {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    border: none;
+  }
+
+  #status,
+  #tom {
+    text-align: center;
+  }
+
+  #antall {
+    margin: 0;
+  }
+
+  #antall:empty {
+    display: none;
+  }
+
+  #skriv label {
+    font-weight: 600;
+    margin-bottom: -6px;
+  }
+
+  #skriv .velger,
+  #skriv .notat {
+    font-size: 16px;
+  }
+
+  .book-innhold button {
+    width: 100%;
+    min-height: 58px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  button:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
   
   .meldinger {
     display: flex;
@@ -42,19 +88,17 @@
     gap: 12px;
   }
   
-  .melding {
-    width: 100%;
-    min-height: 104px;
+  .book-innhold .melding {
+    min-height: 90px;
     border: 2px solid #e5e7eb;
     border-radius: 16px;
     background: var(--hvit);
-    padding: 18px 18px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
     text-align: left;
-    font-family: inherit;
     cursor: pointer;
     box-shadow: 0 8px 20px rgba(15, 118, 110, 0.08);
   }
@@ -64,15 +108,11 @@
     background: #f3fbfa;
   }
   
-  .melding:active,
-  #ferdig:active,
-  #tilbake:active {
+  .book-innhold button:enabled:active {
     transform: scale(0.98);
   }
   
-  .melding:focus-visible,
-  #ferdig:focus-visible,
-  #tilbake:focus-visible {
+  .book-innhold button:focus-visible {
     outline: 3px solid var(--gronn);
     outline-offset: 2px;
   }
@@ -113,6 +153,7 @@
   #detalj-tekst {
     font-size: 20px;
     line-height: 1.45;
+    white-space: pre-wrap;
   }
   
   #tom {
@@ -121,11 +162,8 @@
   
   #ferdig,
   #tilbake {
-    width: 100%;
     min-height: 68px;
     font-size: 18px;
-    font-family: inherit;
-    font-weight: 700;
   }
   
   .meny .ikon {
