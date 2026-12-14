@@ -1,0 +1,22 @@
+{
+  "name": "smidig-server",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "test": "node --experimental-sqlite --test",
+    "start": "node --experimental-sqlite server.js"
+  },
+  "dependencies": {
+    "@js-temporal/polyfill": "^0.5.1",
+    "@simplewebauthn/browser": "^14.2.0",
+    "@simplewebauthn/server": "^14.2.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6"
+  }
+}
