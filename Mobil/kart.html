@@ -3,27 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <title>Kart | Byggflyt</title>
+  <title>Kart</title>
   <link rel="stylesheet" href="kart-i-felt/kart.css">
   <script src="innlogging.js"></script>
   <script defer src="kart-i-felt/kart.js"></script>
+  <style>
+    .demomeny a {
+      flex: 1;
+      display: grid;
+      justify-items: center;
+      gap: 3px;
+      min-height: 48px;
+      color: #52676c;
+      font: 11px system-ui;
+      text-decoration: none;
+    }
+    .demomeny a.aktiv { color: #00695f; font-weight: 650; }
+    .demomeny a.aktiv svg { background: #dcf2ed; border-radius: 20px; }
+  </style>
 </head>
-<body>
+<body class="demo">
   <div class="telefon">
     <main class="feltkart">
-      <header>
-        <h1>Kart</h1>
-        <a id="valgt-dato" href="i-dag.html">Velg dato</a>
-      </header>
-      <section class="adressepanel" aria-labelledby="kart-tittel">
-        <h2 id="kart-tittel">Arbeidssteder</h2>
-        <p id="kart-status" role="status">Henter adresser …</p>
-        <button id="prov-igjen" type="button" hidden>Prøv igjen</button>
-        <ol id="adresser"></ol>
+      <header><h1>Kart</h1><p>Dagens arbeidssteder</p></header>
+      <div class="kartflate" aria-label="Illustrert kart over Trondheim">
+        <div class="kartlag"></div>
+        <small>Illustrert kart</small>
+      </div>
+      <section class="adressepanel" aria-label="Arbeidsadresser">
+        <div class="adressekort">
+          <small>Vises på kartet</small>
+          <div aria-live="polite"><h2></h2><p></p></div>
+        </div>
+        <button type="button" class="adresseliste-knapp" aria-expanded="false" aria-controls="adresser">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>
+          Dagens adresser
+          <span aria-hidden="true">⌄</span>
+        </button>
+        <div id="adresser" hidden></div>
       </section>
     </main>
-    <nav class="meny" aria-label="Hovedmeny">
+    <nav class="demomeny" aria-label="Hovedmeny">
       <a href="i-dag.html">
         <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
         I dag
@@ -46,16 +66,5 @@
       </a>
     </nav>
   </div>
-  <template id="arbeidssted">
-    <li>
-      <div class="tid"><strong></strong><span></span></div>
-      <h3></h3>
-      <p></p>
-      <div class="lenker">
-        <a class="kart" target="_blank" rel="noreferrer">Vis i kart</a>
-        <a class="rute" target="_blank" rel="noreferrer">Veibeskrivelse</a>
-      </div>
-    </li>
-  </template>
 </body>
 </html>

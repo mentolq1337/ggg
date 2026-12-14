@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="nb">
+<html lang="no">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Avvik</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="book-jobb.css">
@@ -22,30 +21,22 @@
   </header>
 
   <main class="book-innhold">
-    <div class="valg" id="visning">
-      <button type="button" id="nytt" aria-pressed="true" class="aktiv">Nytt avvik</button>
-      <button type="button" id="historikk" aria-pressed="false" disabled>Historikk</button>
-    </div>
+    <section class="sted">
+      <p class="kunde-navn">Bygg A</p>
+      <p class="kunde-adresse">Boligområdet Wola – trinn II</p>
+      <p id="valgt" class="kunde-adresse"></p>
+    </section>
 
-    <fieldset id="registrering">
-      <label class="liten-tittel" for="kunde">Kunde / arbeidssted</label>
-      <select class="velger" id="kunde" disabled>
-        <option value="">Henter kunder …</option>
-      </select>
-      <p id="adresse" class="kunde-adresse"></p>
-      <p id="valgt" aria-live="polite"></p>
-      <p id="status" class="oppsummering" role="status" hidden></p>
-      <button type="button" class="knapp-avbryt" id="hent-kunder" hidden>Prøv igjen</button>
-
-      <section id="steg-type" hidden>
+    <div class="kciuk">
+      <section id="steg-type">
         <p class="liten-tittel">Hva er galt?</p>
         <div class="valg" id="type-valg">
-          <button type="button">Skade</button>
-          <button type="button">Mangler</button>
-          <button type="button">Ikke strammet</button>
-          <button type="button">Feil montert</button>
-          <button type="button">Ikke ferdig</button>
-        </div>
+            <button type="button">Skade</button>
+            <button type="button">Mangler</button>
+            <button type="button">Ikke strammet</button>
+            <button type="button">Feil montert</button>
+            <button type="button">Ikke ferdig</button>
+          </div>
       </section>
 
       <section id="steg-prioritet" hidden>
@@ -58,12 +49,12 @@
       </section>
 
       <section id="steg-send" hidden>
-        <button type="button" id="bilde-knapp" aria-describedby="bilde-hint">Legg til bilde</button>
-        <input type="file" id="bilder" accept="image/jpeg,image/png" hidden>
-        <p class="kunde-adresse" id="bilde-hint">JPEG eller PNG, maks 10 MB</p>
-        <button type="button" class="notat-knapp" id="fjern-bilde" hidden>Fjern bilde</button>
-        <label for="notat" class="liten-tittel">Notat (valgfritt)</label>
-        <div class="notat-boks">
+        <button type="button" id="bilde-knapp">Legg til bilder</button>
+        <input type="file" id="bilder" accept="image/*" hidden>
+        <button type="button" class="notat-knapp">+ Mer</button>
+
+        <!-- NYTT: beskjedfelt med mikrofon -->
+        <div id="notat-boks" class="notat-boks" hidden>
           <textarea id="notat" class="notat" placeholder="Skriv eller trykk på mikrofonen …"></textarea>
           <button type="button" id="mikrofon" class="mikrofon-rund" aria-label="Snakk inn beskjed">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -71,21 +62,17 @@
               <path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
             </svg>
           </button>
+          <p id="mikrofon-tekst" class="mikrofon-hint"></p>
         </div>
-        <p id="mikrofon-tekst" class="mikrofon-hint" role="status"></p>
-      </section>
-    </fieldset>
 
-    <section id="historikk-visning" hidden>
-      <p id="historikk-status" class="oppsummering" role="status" hidden></p>
-      <button type="button" id="hent-avvik" class="knapp-avbryt" hidden>Prøv igjen</button>
-      <div id="avvik-liste"></div>
-    </section>
+        <p id="status" class="oppsummering" hidden></p>
+      </section>
+    </div>
   </main>
 
   <div class="bunn">
-    <div class="book-knapper" id="handlinger" hidden>
-      <button type="button" class="knapp-avbryt" id="tilbake">Tilbake</button>
+    <div class="en-knapp">
+      <button type="button" class="knapp-avbryt" id="tilbake" hidden>Tilbake</button>
       <button type="button" class="knapp-book" id="send" hidden>Send inn avvik</button>
     </div>
 
@@ -139,7 +126,140 @@
   </div>
 
   <script src="innlogging.js"></script>
-  <script src="avvik.js"></script>
+  <script>
+    var steg = 'type';
+    var typeNavn = '';
+    var prioritetNavn = 'Normal';
+
+    function visSteg(navn) {
+      steg = navn;
+      document.getElementById('steg-type').hidden = navn !== 'type';
+      document.getElementById('steg-prioritet').hidden = navn !== 'prioritet';
+      document.getElementById('steg-send').hidden = navn !== 'send';
+      document.getElementById('tilbake').hidden = navn === 'type';
+      document.getElementById('send').hidden = navn !== 'send';
+      document.body.classList.toggle('med-tilbake', navn !== 'type');
+      document.body.classList.toggle('siste', navn === 'send');
+
+      var valgt = document.getElementById('valgt');
+      if (navn === 'type') valgt.textContent = '';
+      if (navn === 'prioritet') valgt.textContent = typeNavn;
+      if (navn === 'send') valgt.textContent = typeNavn + ' · ' + prioritetNavn;
+    }
+
+    document.querySelectorAll('#type-valg button').forEach(function (knapp) {
+      knapp.addEventListener('click', function () {
+        typeNavn = knapp.textContent;
+        visSteg('prioritet');
+      });
+    });
+
+    document.querySelectorAll('#prioritet-valg button').forEach(function (knapp) {
+      knapp.addEventListener('click', function () {
+        document.querySelectorAll('#prioritet-valg button').forEach(function (b) {
+          b.classList.remove('aktiv');
+        });
+        knapp.classList.add('aktiv');
+        prioritetNavn = knapp.textContent;
+        visSteg('send');
+      });
+    });
+
+    document.getElementById('tilbake').addEventListener('click', function () {
+      visSteg(steg === 'send' ? 'prioritet' : 'type');
+    });
+
+    document.getElementById('bilde-knapp').addEventListener('click', function () {
+      document.getElementById('bilder').click();
+    });
+
+    document.getElementById('bilder').addEventListener('change', function () {
+      var fil = this.files[0];
+      document.getElementById('bilde-knapp').textContent = fil ? fil.name : 'Legg til bilder';
+    });
+
+    // ENDRET: «+ Mer» viser nå beskjedfeltet med mikrofon
+    document.querySelector('.notat-knapp').addEventListener('click', function () {
+      document.getElementById('notat-boks').hidden = false;
+      this.hidden = true;
+      document.getElementById('notat').focus();
+    });
+
+    document.getElementById('send').addEventListener('click', function () {
+      var status = document.getElementById('status');
+      var notat = document.getElementById('notat').value.trim();
+      status.hidden = false;
+      status.classList.remove('feil');
+      status.textContent = 'Sender …';
+
+      fetch('/api/avvik', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: typeNavn,
+          prioritet: prioritetNavn,
+          notat: notat
+        })
+      }).then(function (svar) {
+        if (svar.status === 401) {
+          location.href = 'index.html';
+          return;
+        }
+        if (!svar.ok) throw new Error('avvik');
+        status.classList.remove('feil');
+        status.textContent = 'Sendt: ' + typeNavn + ' · ' + prioritetNavn;
+      }).catch(function () {
+        status.classList.add('feil');
+        status.textContent = 'Kunne ikke sende. Prøv igjen.';
+      });
+    });
+
+    // ---------- NYTT: Tale til tekst ----------
+    var Tale = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var mikKnapp = document.getElementById('mikrofon');
+    var mikTekst = document.getElementById('mikrofon-tekst');
+    var lytter = false;
+    var gjenkjenning = null;
+
+    if (!Tale) {
+      mikKnapp.disabled = true;
+      mikTekst.textContent = 'Tale støttes ikke i denne nettleseren.';
+    } else {
+      gjenkjenning = new Tale();
+      gjenkjenning.lang = 'nb-NO';
+      gjenkjenning.interimResults = false;
+      gjenkjenning.continuous = false;
+
+      gjenkjenning.addEventListener('result', function (e) {
+        var tekst = e.results[0][0].transcript;
+        var felt = document.getElementById('notat');
+        felt.value = felt.value ? felt.value + ' ' + tekst : tekst;
+      });
+
+      gjenkjenning.addEventListener('end', function () {
+        lytter = false;
+        mikKnapp.classList.remove('lytter');
+        mikTekst.textContent = '';
+      });
+
+      gjenkjenning.addEventListener('error', function () {
+        mikTekst.textContent = 'Fikk ikke tak i mikrofonen.';
+      });
+
+      mikKnapp.addEventListener('click', function () {
+        if (lytter) {
+          gjenkjenning.stop();
+          return;
+        }
+        lytter = true;
+        mikKnapp.classList.add('lytter');
+        mikTekst.textContent = 'Lytter … trykk igjen for å stoppe.';
+        gjenkjenning.start();
+      });
+    }
+
+    visSteg('type');
+  </script>
 
 </body>
 </html>

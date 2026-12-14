@@ -3,31 +3,6 @@
 .book-side {
   background: #f5f7f7;
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
-  overflow-wrap: anywhere;
-}
-
-.book-side button:disabled {
-  opacity: .65;
-  cursor: wait;
-}
-
-.book-side .liten-tittel {
-  display: block;
-}
-
-.book-side .velger,
-.book-side .notat {
-  min-width: 0;
-  font-size: 16px;
-}
-
-.book-side .notat-knapp,
-.book-side .ark-lukk {
-  min-height: 44px;
-}
-
-.book-side .knapp-avbryt[hidden] + .knapp-book {
-  grid-column: 1 / -1;
 }
 
 /* Toppen */
@@ -301,33 +276,25 @@
 /* Kundevelger (ark nederfra) */
 .ark-bakgrunn {
   position: fixed;
-  inset: auto 0 0;
-  margin: 0 auto;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
   width: 100%;
   max-width: 420px;
-  border: none;
-  background: transparent;
-  color: inherit;
-}
-
-.ark-bakgrunn::backdrop {
   background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: flex-end;
+  z-index: 10;
 }
 
-#kundesok:not([hidden]) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-}
-
-#kunde-status:empty {
+.ark-bakgrunn[hidden] {
   display: none;
 }
 
 .ark {
   width: 100%;
   max-height: 80vh;
-  max-height: 80dvh;
   overflow-y: auto;
   background: #f5f7f7;
   border-radius: 20px 20px 0 0;

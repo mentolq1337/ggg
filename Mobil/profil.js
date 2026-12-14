@@ -33,8 +33,7 @@ const oversettelser = {
     lagreEndringer: "Lagre endringer",
     lukk: "Lukk",
     du: "DU",
-    registrer: "Registrer passnøkkel", endre: "Bytt passord", nyAnsatt: "Ny ansatt",
-    bruker: "Brukernavn", gammel: "Nåværende passord", nytt: "Nytt passord (min. 10 tegn)", lagret: "Lagret",
+    loggetUt: "Utlogging er ikke tilgjengelig i denne versjonen.",
   },
 
   en: {
@@ -70,8 +69,7 @@ const oversettelser = {
     lagreEndringer: "Save changes",
     lukk: "Close",
     du: "YOU",
-    registrer: "Register passkey", endre: "Change password", nyAnsatt: "New employee",
-    bruker: "Username", gammel: "Current password", nytt: "New password (min. 10 characters)", lagret: "Saved",
+    loggetUt: "Logout is not available in this version.",
   },
 
   pl: {
@@ -107,8 +105,7 @@ const oversettelser = {
     lagreEndringer: "Zapisz zmiany",
     lukk: "Zamknij",
     du: "TY",
-    registrer: "Dodaj klucz dostępu", endre: "Zmień hasło", nyAnsatt: "Nowy pracownik",
-    bruker: "Login", gammel: "Obecne hasło", nytt: "Nowe hasło (min. 10 znaków)", lagret: "Zapisano",
+    loggetUt: "Wylogowanie nie jest dostępne w tej wersji.",
   },
 
   es: {
@@ -144,8 +141,7 @@ const oversettelser = {
     lagreEndringer: "Guardar cambios",
     lukk: "Cerrar",
     du: "TÚ",
-    registrer: "Registrar clave de acceso", endre: "Cambiar contraseña", nyAnsatt: "Nuevo empleado",
-    bruker: "Usuario", gammel: "Contraseña actual", nytt: "Nueva contraseña (mín. 10 caracteres)", lagret: "Guardado",
+    loggetUt: "El cierre de sesión no está disponible en esta versión.",
   },
 };
 
@@ -157,8 +153,12 @@ const sprakNavn = {
   es: "Español",
 };
 
-let profil;
-let aktivtSprak = "no";
+// Henter lagret språk
+let aktivtSprak = localStorage.getItem("appLanguage") || "no";
+
+if (!Object.hasOwn(oversettelser, aktivtSprak)) {
+  aktivtSprak = "no";
+}
 
 // Henter elementer fra HTML
 const dialog = document.getElementById("profil-dialog");
@@ -180,7 +180,6 @@ function tekst(nokkel) {
 
 // Åpner popup-vindu
 function visDialog(navn, innholdHTML) {
-  document.getElementById("dialog-feil").textContent = "";
   tittel.textContent = navn;
   innhold.innerHTML = innholdHTML;
 
@@ -204,7 +203,9 @@ document.getElementById("lukk-dialog").addEventListener("click", () => {
 
 // Henter valgt tema
 function hentTema() {
-  return { lys: "light", mork: "dark", system: "system" }[profil?.utseende] || "system";
+  const tema = localStorage.getItem("appTheme");
+
+  return ["light", "dark", "system"].includes(tema) ? tema : "system";
 }
 
 // Oppdaterer lys- og mørkemodus
@@ -226,7 +227,7 @@ function oppdaterTema() {
 
 // Oppdaterer profilnavn og initialer
 function oppdaterProfil() {
-  const navn = profil.navn;
+  const navn = localStorage.getItem("profilNavn");
 
   if (navn && navn.trim()) {
     document.getElementById("profil-visningsnavn").textContent = navn;
@@ -248,7 +249,7 @@ function oppdaterProfil() {
 
 // Oppdaterer varselinnstillingen
 function oppdaterVarsler() {
-  const varslerPa = profil.varsler;
+  const varslerPa = localStorage.getItem("appNotifications") !== "off";
 
   varselVerdi.textContent = varslerPa ? tekst("pa") : tekst("av");
 
@@ -256,31 +257,13 @@ function oppdaterVarsler() {
 }
 
 // Varsler av og på
-async function lagre(action) {
-  const target = dialog.open ? document.getElementById("dialog-feil") : melding;
-  const panel = dialog.open ? dialog : document.querySelector("main");
-  panel.inert = true;
-  target.textContent = "";
-  try {
-    await action();
-    dialog.close();
-    melding.textContent = tekst("lagret");
-  } catch (error) {
-    target.textContent = error.message;
-  } finally {
-    panel.inert = false;
-  }
-}
+varselKnapp.addEventListener("click", () => {
+  const varslerPa = localStorage.getItem("appNotifications") !== "off";
 
-function lagreProfil(body) {
-  return lagre(async () => {
-    profil = (await api("/api/meg", { method: "PATCH", body })).bruker;
-    aktivtSprak = profil.sprak;
-    oppdaterSprak();
-  });
-}
+  localStorage.setItem("appNotifications", varslerPa ? "off" : "on");
 
-varselKnapp.addEventListener("click", () => lagreProfil({ varsler: !profil.varsler }));
+  oppdaterVarsler();
+});
 
 // Oppdaterer språket på profilsiden
 function oppdaterSprak() {
@@ -342,7 +325,12 @@ kobleKnapp("sprak", () => {
   );
 
   document.getElementById("lagre-sprak").onclick = () => {
-    lagreProfil({ sprak: innhold.querySelector('input[name="sprak"]:checked').value });
+    aktivtSprak = innhold.querySelector('input[name="sprak"]:checked').value;
+
+    localStorage.setItem("appLanguage", aktivtSprak);
+
+    oppdaterSprak();
+    dialog.close();
   };
 });
 
@@ -382,7 +370,10 @@ kobleKnapp("utseende", () => {
   document.getElementById("lagre-tema").onclick = () => {
     const tema = innhold.querySelector('input[name="tema"]:checked').value;
 
-    lagreProfil({ utseende: { light: "lys", dark: "mork", system: "system" }[tema] });
+    localStorage.setItem("appTheme", tema);
+
+    oppdaterTema();
+    dialog.close();
   };
 });
 
@@ -400,7 +391,7 @@ function visProfil() {
 
       <label class="dialog-felt">
         ${tekst("epost")}
-        <input type="email" id="profil-epost">
+        <input type="email" id="profil-epost" required>
       </label>
 
       <label class="dialog-felt">
@@ -416,54 +407,47 @@ function visProfil() {
   `,
   );
 
-  document.getElementById("profil-navn").value = profil.navn;
-  document.getElementById("profil-epost").value = profil.epost;
-  document.getElementById("profil-telefon").value = profil.telefon;
+  document.getElementById("profil-navn").value =
+    localStorage.getItem("profilNavn") || "";
+
+  document.getElementById("profil-epost").value =
+    localStorage.getItem("profilEpost") || "";
+
+  document.getElementById("profil-telefon").value =
+    localStorage.getItem("profilTelefon") || "";
 
   document.getElementById("profil-skjema").onsubmit = (event) => {
     event.preventDefault();
 
-    lagreProfil({
-      navn: document.getElementById("profil-navn").value,
-      epost: document.getElementById("profil-epost").value,
-      telefon: document.getElementById("profil-telefon").value
-    });
+    localStorage.setItem(
+      "profilNavn",
+      document.getElementById("profil-navn").value,
+    );
+
+    localStorage.setItem(
+      "profilEpost",
+      document.getElementById("profil-epost").value,
+    );
+
+    localStorage.setItem(
+      "profilTelefon",
+      document.getElementById("profil-telefon").value,
+    );
+
+    oppdaterProfil();
+    dialog.close();
   };
 }
 
 kobleKnapp("din-profil", visProfil);
 kobleKnapp("konto", visProfil);
 
-kobleKnapp("registrer", () => lagre(() => passnokkel("registrer")));
-kobleKnapp("ny-ansatt", () => kontoSkjema(true));
-kobleKnapp("endre-passord", () => kontoSkjema(false));
-
-function kontoSkjema(ny) {
-  visDialog(tekst(ny ? "nyAnsatt" : "endre"), `
-    <form>
-      ${ny ? `
-        <label class="dialog-felt">${tekst("navn")}<input name="navn" required maxlength="100"></label>
-        <label class="dialog-felt">${tekst("bruker")}<input name="brukernavn" required maxlength="64" autocapitalize="none"></label>
-      ` : `
-        <label class="dialog-felt">${tekst("gammel")}<input type="password" name="passord" autocomplete="current-password" required></label>
-      `}
-      <label class="dialog-felt">${tekst("nytt")}
-        <input type="password" name="${ny ? "passord" : "nytt"}" autocomplete="new-password" minlength="10" maxlength="128" required>
-      </label>
-      <button class="dialog-lagre">${tekst("lagre")}</button>
-    </form>`);
-  innhold.querySelector("form").onsubmit = event => {
-    event.preventDefault();
-    const body = Object.fromEntries(new FormData(event.target));
-    lagre(() => api(ny ? "/api/brukere" : "/api/passord", { method: "POST", body }));
-  };
-}
-
 // Personvern og sikkerhet på alle fire språk
 const personvernTekst = {
   no: `
     <h3>Personopplysninger</h3>
-    <p>Profilopplysninger og innstillinger lagres på serveren.</p>
+    <p>Profilopplysninger og innstillinger lagres lokalt
+    i nettleseren i denne versjonen av Byggflyt.</p>
 
     <h3>Sikkerhet</h3>
     <p>Ikke del passord eller sensitive opplysninger.
@@ -480,7 +464,8 @@ const personvernTekst = {
 
   en: `
     <h3>Personal information</h3>
-    <p>Profile information and settings are stored on the server.</p>
+    <p>Profile information and settings are stored locally
+    in your browser in this version of Byggflyt.</p>
 
     <h3>Security</h3>
     <p>Do not share passwords or sensitive information.
@@ -497,7 +482,8 @@ const personvernTekst = {
 
   pl: `
     <h3>Dane osobowe</h3>
-    <p>Dane profilu i ustawienia są przechowywane na serwerze.</p>
+    <p>Dane profilu i ustawienia są przechowywane lokalnie
+    w przeglądarce w tej wersji aplikacji Byggflyt.</p>
 
     <h3>Bezpieczeństwo</h3>
     <p>Nie udostępniaj haseł ani poufnych informacji.
@@ -514,7 +500,8 @@ const personvernTekst = {
 
   es: `
     <h3>Datos personales</h3>
-    <p>Los datos del perfil y la configuración se almacenan en el servidor.</p>
+    <p>Los datos del perfil y la configuración se almacenan
+    localmente en el navegador en esta versión de Byggflyt.</p>
 
     <h3>Seguridad</h3>
     <p>No compartas contraseñas ni información confidencial.
@@ -678,25 +665,14 @@ kobleKnapp("om-app", () => {
 });
 
 // Utlogging
-loggUtKnapp.addEventListener("click", async () => {
-  try {
-    await api("/api/logg-ut", { method: "POST" });
-    location.replace("index.html");
-  } catch (error) {
-    melding.textContent = error.message;
-  }
+loggUtKnapp.addEventListener("click", () => {
+  fetch("/api/logg-ut", { method: "POST" }).finally(() => {
+    location.href = "index.html";
+  });
 });
 
 // Følger systemets tema
 systemTema.addEventListener("change", oppdaterTema);
 
 // Laster inn lagrede innstillinger ved oppstart
-const hovedside = document.querySelector("main");
-hovedside.inert = true;
-innlogget.then(bruker => {
-  profil = bruker;
-  aktivtSprak = bruker.sprak;
-  document.getElementById("ny-ansatt").hidden = bruker.rolle !== "admin";
-  oppdaterSprak();
-  hovedside.inert = false;
-}).catch(error => melding.textContent = error.message);
+oppdaterSprak();
