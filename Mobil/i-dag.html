@@ -29,73 +29,46 @@
 
             <!-- Hilsen og dato -->
             <div class="hilsen">
-                <h1 id="hilsen">God morgen, Ola!</h1>
-                <p id="dagens-dato">Mandag 23. november</p>
+                <h1 id="hilsen">I dag</h1>
+                <p id="dagens-dato"></p>
             </div>
 
-<!-- Knapper for varsler og meldinger -->
-<div class="topp-knapper">
-
-    
-<!-- Varslingsbjelle -->
-<button type="button" class="ikon-knapp"
-        id="varsler" aria-label="Varsler">
-
-    <!-- Ikonet til varslingsbjellen -->
-    <svg width="20" height="20" viewBox="0 0 24 24"
-         fill="none" stroke="currentColor"
-         stroke-width="2" stroke-linecap="round"
-         stroke-linejoin="round">
-
-        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-        <path d="M10 21h4"/>
-
-    </svg>
-
-    <!-- Rød prikk som viser nye varsler -->
-    <span class="varsel-prikk"></span>
-
-</button>
-
-
-    <!-- Knapp som åpner innboksen -->
-    <a href="inboks.html" class="ikon-knapp"
-       aria-label="Meldinger">
-
-        <svg width="20" height="20" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round"
-             stroke-linejoin="round">
-
-            <rect x="3" y="5" width="18" height="14" rx="2"/>
-            <path d="m3 7 9 6 9-6"/>
-
-        </svg>
-
-    </a>
-
-</div>
-
+            <a href="inboks.html" class="ikon-knapp" id="varsler" aria-label="Varsler i innboksen">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+                <span class="varsel-prikk" hidden></span>
+            </a>
         </header>
+
+        <div class="kalender" role="group" aria-label="Kalender">
+            <button id="forrige" type="button" aria-label="Forrige dag">‹</button>
+            <input type="date" id="dato" aria-label="Velg dato" min="0001-01-01" max="9999-12-31" required>
+            <button id="neste" type="button" aria-label="Neste dag">›</button>
+            <button id="idag" type="button">I dag</button>
+        </div>
 
 <!-- Oversikt over dagens oppgaver -->
 <section class="statistikk">
 
     <!-- Totalt antall oppgaver -->
     <div class="statistikk-kort">
-        <h2 id="antall-oppgaver">3</h2>
+        <h2 id="antall-oppgaver">–</h2>
         <p>Oppgaver</p>
     </div>
 
     <!-- Antall fullførte oppgaver -->
     <div class="statistikk-kort fullfort">
-        <h2 id="antall-fullfort">1</h2>
+        <h2 id="antall-fullfort">–</h2>
         <p>Fullført</p>
     </div>
 
     <!-- Antall gjenstående oppgaver -->
     <div class="statistikk-kort">
-        <h2 id="antall-gjenstar">2</h2>
+        <h2 id="antall-gjenstar">–</h2>
         <p>Gjenstår</p>
     </div>
 
@@ -133,7 +106,14 @@
 
     </div>
 
+<a id="book" class="ferdig-knapp" href="book-jobb.html">+ Book ny jobb</a>
+<p id="melding" role="status">Henter oppdrag …</p>
+<button id="prov-igjen" type="button" class="handling-knapp" hidden>Prøv igjen</button>
 <div id="oppdrag-liste"></div>
+<details id="fullforte" hidden>
+    <summary>Fullførte oppdrag</summary>
+    <div></div>
+</details>
 
 </section>
 
@@ -202,69 +182,21 @@
 
 </div>
 
-<!-- Popup-vindu for varsler -->
-<dialog id="varsel-popup" class="popup">
-
-    <h2>Varsler</h2>
-
-    <!-- Første varsel -->
-    <div class="varsel">
-        <h3>Nytt oppdrag</h3>
-        <p>Du har fått et nytt oppdrag.</p>
-    </div>
-
-    <!-- Andre varsel -->
-    <div class="varsel">
-        <h3>Påminnelse</h3>
-        <p>Husk befaring kl. 12:00.</p>
-    </div>
-
-    <!-- Knapp for å lukke popup-vinduet -->
-    <button type="button" class="lukk-popup" id="lukk-varsler">
-        Lukk
-    </button>
-
-</dialog>
-
-<!-- Popup-vindu for å ringe kunden -->
-<dialog id="ring-popup" class="popup ring-popup">
-
-    <!-- Telefonikon -->
-    <div class="telefon-ikon">
-        <svg width="26" height="26" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round"
-             stroke-linejoin="round">
-
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2
-                     19.79 19.79 0 0 1-8.63-3.07
-                     19.5 19.5 0 0 1-6-6
-                     19.79 19.79 0 0 1-3.07-8.67
-                     A2 2 0 0 1 4.11 2h3
-                     a2 2 0 0 1 2 1.72
-                     l.7 3.5-2.1 2.1
-                     a16 16 0 0 0 6 6
-                     l2.1-2.1 3.5.7
-                     A2 2 0 0 1 22 16.92z"/>
-
-        </svg>
-    </div>
-
-    <h2 id="ring-tittel">Ring kunden</h2>
-
-    <p id="ring-tekst">Vil du ringe Ole Pedersen?</p>
-
-    <!-- Knapp for å simulere oppringing -->
-    <button type="button" class="lukk-popup" id="bekreft-ring">
-        Ring
-    </button>
-
-    <!-- Knapp for å lukke vinduet -->
-    <button type="button" class="avbryt-knapp" id="avbryt-ring">
-        Avbryt
-    </button>
-
-</dialog>
+<template id="oppdragskort">
+    <article class="oppdrag-kort">
+        <div class="kort-topp"><span class="tidspunkt"></span><span class="status"></span></div>
+        <h3></h3>
+        <p class="adresse"></p>
+        <p class="notat"></p>
+        <div class="oppdrag-knapper">
+            <a class="handling-knapp kart-knapp" target="_blank" rel="noreferrer">Veibeskrivelse</a>
+            <a class="handling-knapp ring-knapp">Ring kunden</a>
+            <a class="handling-knapp avvik-knapp">Meld avvik</a>
+        </div>
+        <button type="button" class="ferdig-knapp">Marker oppdrag som ferdig</button>
+        <p class="feil" role="alert"></p>
+    </article>
+</template>
 
 </body>
 </html>
