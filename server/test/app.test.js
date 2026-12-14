@@ -48,6 +48,18 @@ async function setup(t, filename = ":memory:") {
   return { db, client, admin, base };
 }
 
+test("loopback login accepts 127.0.0.1 Origin when APP_ORIGIN is localhost", async t => {
+  const { base } = await setup(t);
+  const origin = base; // http://127.0.0.1:<port>
+  const res = await fetch(`${base}/api/logg-inn`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: origin },
+    body: JSON.stringify(demo)
+  });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).ok, true);
+});
+
 test("original mobile inbox links and fixed-site incident form work unchanged", async t => {
   const { base, admin } = await setup(t);
   for (const ext of ["html", "css"]) {
