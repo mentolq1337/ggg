@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="book-jobb.css" />
+    <link rel="stylesheet" href="profil.css" />
+  </head>
+
+  <body class="book-side">
+    <header class="book-topp">
+      <h1 data-tekst="profil">Profil</h1>
+    </header>
+
+    <main class="book-innhold">
+      <p class="undertekst" data-tekst="undertekst">
+        Alt om kontoen din, samlet på ett sted.
+      </p>
+
+      <a href="#" class="profilkort" id="din-profil">
+        <span class="avatar">DU</span>
+        <span>
+          <strong id="profil-visningsnavn" data-tekst="dinProfil">
+            Din profil </strong
+          ><br />
+          <small data-tekst="kontakt"> Person- og kontaktopplysninger </small>
+        </span>
+      </a>
+
+      <h2 data-tekst="innstillinger">Innstillinger</h2>
+
+      <div class="liste">
+        <a href="#" id="konto" data-tekst="konto"> Kontoinnstillinger </a>
+
+        <a href="#" id="sprak">
+          <span data-tekst="sprak" class="liste-tittel">Appspråk</span>
+          <span id="sprak-verdi">Norsk</span>
+        </a>
+
+        <button id="varsler">
+          <span data-tekst="varsler" class="liste-tittel">Varsler</span>
+          <span id="varsler-verdi">På</span>
+        </button>
+
+        <a href="#" id="utseende">
+          <span data-tekst="utseende" class="liste-tittel">Utseende</span>
+          <span id="tema-verdi">Systemstandard</span>
+        </a>
+      </div>
+
+      <h2 data-tekst="hjelpSikkerhet">Hjelp og sikkerhet</h2>
+
+      <div class="liste">
+        <a href="#" id="personvern" data-tekst="personvern">
+          Personvern og sikkerhet
+        </a>
+
+        <a href="#" id="hjelp" data-tekst="hjelp"> Hjelpesenter </a>
+
+        <a href="#" id="om-app" data-tekst="om"> Om appen </a>
+      </div>
+
+      <button id="logg-ut" class="logg-ut" data-tekst="loggUt">Logg ut</button>
+
+      <p id="melding"></p>
+    </main>
+
+    <div class="bunn">
+      <nav class="meny">
+        <a href="i-dag.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="5" width="16" height="16" rx="2" />
+              <path d="M16 3v4M8 3v4M4 11h16M8 15h2v2H8z" />
+            </svg>
+          </span>
+          <span data-tekst="idag">I dag</span>
+        </a>
+
+        <a href="kart.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z" />
+              <path d="M9 4v13M15 7v13" />
+            </svg>
+          </span>
+          <span data-tekst="kart">Kart</span>
+        </a>
+
+        <a href="avvik.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4L2.5 20h19z" />
+              <path d="M12 10v4M12 17v.01" />
+            </svg>
+          </span>
+          <span data-tekst="avvik">Avvik</span>
+        </a>
+        <a href="inboks.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+          </span>
+          <span data-tekst="inboks">Innboks</span>
+        </a>
+        <a href="profil.html" class="aktiv">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2" />
+            </svg>
+          </span>
+          <span data-tekst="profil">Profil</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Popup-vinduer -->
+    <dialog
+      id="profil-dialog"
+      class="profil-dialog"
+      aria-labelledby="dialog-tittel"
+    >
+      <div class="dialog-topp">
+        <h2 id="dialog-tittel"></h2>
+        <button id="lukk-dialog" aria-label="Lukk">×</button>
+      </div>
+
+      <div id="dialog-innhold"></div>
+    </dialog>
+
+    <script src="innlogging.js"></script>
+    <script src="profil.js"></script>
+  </body>
+</html>

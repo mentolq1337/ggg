@@ -1,0 +1,11 @@
+{
+  "name": "smidig-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --experimental-sqlite server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
