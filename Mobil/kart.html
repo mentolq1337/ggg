@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kart</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="kart-i-felt/kart.css">
   <script src="innlogging.js"></script>
   <script defer src="kart-i-felt/kart.js"></script>
@@ -17,18 +19,30 @@
       color: #52676c;
       font: 11px system-ui;
       text-decoration: none;
+      background: none;
+      border: 0;
     }
-    .demomeny a.aktiv { color: #00695f; font-weight: 650; }
-    .demomeny a.aktiv svg { background: #dcf2ed; border-radius: 20px; }
+    .demomeny a.aktiv,
+    .demomeny a[aria-current="page"] {
+      color: #00695f;
+      font-weight: 650;
+    }
+    .demomeny a.aktiv svg,
+    .demomeny a[aria-current="page"] svg {
+      background: #dcf2ed;
+      border-radius: 20px;
+    }
   </style>
 </head>
 <body class="demo">
   <div class="telefon">
     <main class="feltkart">
-      <header><h1>Kart</h1><p>Dagens arbeidssteder</p></header>
-      <div class="kartflate" aria-label="Illustrert kart over Trondheim">
-        <div class="kartlag"></div>
-        <small>Illustrert kart</small>
+      <header>
+        <h1>Kart</h1>
+        <p>Dagens arbeidssteder</p>
+      </header>
+      <div class="kartflate" aria-label="Kart over dagens arbeidssteder">
+        <div id="kart"></div>
       </div>
       <section class="adressepanel" aria-label="Arbeidsadresser">
         <div class="adressekort">
