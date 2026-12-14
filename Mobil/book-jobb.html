@@ -204,8 +204,10 @@
         document.getElementById('tildeling').hidden = false;
         try {
           const brukere = await api('/api/brukere');
+          const valgt = new URLSearchParams(location.search).get('bruker_id');
           for (const b of brukere) {
-            if (b.id !== bruker.id) ansvarlig.add(new Option(`${b.navn} (${b.brukernavn})`, b.id));
+            if (b.id !== bruker.id) ansvarlig.add(new Option(`${b.navn} (${b.brukernavn})`, b.id,
+              false, String(b.id) === valgt));
           }
         } catch (e) {
           document.getElementById('tildeling-feil').textContent =
@@ -393,8 +395,8 @@
         bekreftelse.textContent = `✓ Jobben er booket for ${ansvarlig.selectedOptions[0].text}.`;
         bekreftelse.hidden = false;
         document.querySelector('.knapp-avbryt').hidden = true;
-        book.textContent = 'Til mine oppdrag';
-        book.onclick = () => location.replace(oversikt);
+        book.textContent = 'Vis arbeidsplan';
+        book.onclick = () => location.replace(`${oversikt}&bruker_id=${jobb.bruker_id}`);
         book.disabled = false;
       } catch (e) {
         visFeil(e.message);

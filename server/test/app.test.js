@@ -144,6 +144,8 @@ test("booking, day selection, assignment, notification and completion stay in sy
   assert.deepEqual(await worker("/oppdrag"), []);
   assert.deepEqual(await admin(day), []);
   assert.deepEqual(await worker(day), [job]);
+  assert.deepEqual(await admin(`${day}&bruker_id=${ola.id}`), [job]);
+  await worker(`${day}&bruker_id=1`, undefined, 403);
   await admin(`/oppdrag/${job.id}/ferdig`, {}, 404);
   await worker(`/oppdrag/${job.id}/ferdig`, {});
   assert.equal((await worker(day))[0].status, "Ferdig");

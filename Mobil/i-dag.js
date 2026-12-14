@@ -1,6 +1,7 @@
 "use strict";
 
 const datoFelt = document.getElementById("dato");
+const plan = document.getElementById("arbeidsplan");
 const forrige = document.getElementById("forrige");
 const neste = document.getElementById("neste");
 const iDag = document.getElementById("idag");
@@ -63,7 +64,7 @@ function lagKort(rad) {
     else avvik.remove();
 
     const knapp = kort.querySelector(".ferdig-knapp");
-    if (rad.status === "Ferdig") {
+    if (plan.value || rad.status === "Ferdig") {
         knapp.remove();
     } else {
         knapp.onclick = async () => {
@@ -99,7 +100,8 @@ async function hentOppdrag() {
     melding.textContent = "Henter oppdrag …";
     try {
         await innlogget;
-        const rader = await api(`/api/oppdrag?dato=${valgtDato}`);
+        const filter = plan.value ? `&bruker_id=${plan.value}` : "";
+        const rader = await api(`/api/oppdrag?dato=${valgtDato}${filter}`);
         if (nr !== foresporsel) return;
         const ferdigListe = fullforte.querySelector("div");
         for (const rad of rader) {
@@ -132,7 +134,7 @@ function velgDato(dato) {
         timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric"
     });
     document.getElementById("dagens-dato").textContent = tekst[0].toUpperCase() + tekst.slice(1);
-    const sok = iDag.disabled ? "" : `?dato=${valgtDato}`;
+    const sok = `?dato=${valgtDato}` + (plan.value ? `&bruker_id=${plan.value}` : "");
     history.replaceState(null, "", location.pathname + sok);
     kartLenker.forEach(a => a.href = "kart.html" + sok);
     const book = document.getElementById("book");
@@ -147,15 +149,32 @@ neste.onclick = () => { datoFelt.stepUp(); velgDato(datoFelt.value); };
 iDag.onclick = () => velgDato(dagensDato());
 datoFelt.onchange = () => velgDato(datoFelt.value || valgtDato);
 provIgjen.onclick = hentOppdrag;
-velgDato(new URLSearchParams(location.search).get("dato"));
-innlogget.then(bruker => {
+plan.onchange = () => velgDato(valgtDato);
+innlogget.then(async bruker => {
     visHilsen(bruker);
+    const param = new URLSearchParams(location.search);
+    if (bruker.rolle === "admin") {
+        try {
+            const ansatte = await api("/api/brukere");
+            for (const person of ansatte) {
+                if (person.id === bruker.id) continue;
+                plan.add(new Option(`${person.navn} (${person.brukernavn})`, person.id,
+                    false, String(person.id) === param.get("bruker_id")));
+            }
+            plan.hidden = plan.options.length <= 1;
+        } catch (e) {
+            plan.options[0].textContent = `Mine oppdrag – ${e.message}`;
+            plan.hidden = false;
+        }
+    }
+    velgDato(param.get("dato"));
     if (bruker.varsler) {
         visVarsler();
         document.addEventListener("visibilitychange", visVarsler);
         setInterval(visVarsler, 60000);
     }
-}).catch(() => {
-    // Feilen vises sammen med oppdragslisten.
+}).catch(error => {
+    melding.textContent = error.message;
+    provIgjen.hidden = false;
     provIgjen.onclick = () => location.reload();
 });

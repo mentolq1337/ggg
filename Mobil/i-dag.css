@@ -83,6 +83,18 @@ body {
    STATISTIKKORT
    ========================= */
 
+#arbeidsplan {
+    width: 100%;
+    margin-top: 12px;
+    min-height: 52px;
+    padding: 0 14px;
+    border: 1px solid #d8e1df;
+    border-radius: 12px;
+    background: white;
+    color: #183038;
+    font-size: 16px;
+}
+
 /* Plasserer de tre kortene ved siden av hverandre */
 .statistikk {
     display: grid;

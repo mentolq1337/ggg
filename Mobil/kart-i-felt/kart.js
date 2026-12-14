@@ -28,13 +28,22 @@ async function hentAdresser() {
   provIgjen.hidden = true;
   status.textContent = "Henter adresser …";
   try {
-    await innlogget;
-    const oppdrag = await api(`/api/oppdrag?dato=${valgt}`);
+    const bruker = await innlogget;
+    const valgtAnsatt = new URLSearchParams(location.search).get("bruker_id");
+    const plan = new URLSearchParams({ dato: valgt });
+    if (bruker.rolle === "admin" && valgtAnsatt) {
+      const ansatte = await api("/api/brukere");
+      const ansatt = ansatte.find(person => String(person.id) === valgtAnsatt);
+      if (!ansatt) throw new Error("Fant ikke ansatt.");
+      plan.set("bruker_id", valgtAnsatt);
+      document.getElementById("kart-tittel").textContent = `Arbeidssteder · ${ansatt.navn}`;
+    }
+    const oppdrag = await api(`/api/oppdrag?${plan}`);
     const datoTekst = new Date(valgt).toLocaleDateString("nb-NO", {
       timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric"
     });
     datoLenke.textContent = datoTekst.charAt(0).toUpperCase() + datoTekst.slice(1) + " ›";
-    datoLenke.href = `i-dag.html?dato=${valgt}`;
+    datoLenke.href = `i-dag.html?${plan}`;
     liste.replaceChildren(...oppdrag.map(arbeidssted));
     status.textContent = oppdrag.length ? "Kart og veibeskrivelse åpnes i Google Maps." :
       "Ingen oppdrag denne dagen.";

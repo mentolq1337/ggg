@@ -57,10 +57,12 @@ export function work(api, db) {
 
   api.get("/oppdrag", (req, res) => {
     const day = req.query.dato === undefined ? today() : date(req.query.dato);
+    const worker = req.query.bruker_id === undefined ? req.bruker.id : id(req.query.bruker_id);
+    check(worker === req.bruker.id || req.bruker.rolle === "admin", "Kun dine egne oppdrag.", 403);
     const from = seconds(day.toZonedDateTime(zone));
     const to = seconds(day.add({ days: 1 }).toZonedDateTime(zone));
     const rows = db.prepare(`${jobs} WHERE j.tildelt_bruker_id=? AND j.starttid>=? AND j.starttid<?
-      ORDER BY j.starttid,j.id`).all(req.bruker.id, from, to);
+      ORDER BY j.starttid,j.id`).all(worker, from, to);
     res.json(rows.map(formatJob));
   });
   api.post("/oppdrag", (req, res) => {
