@@ -54,6 +54,9 @@
       <h2 data-tekst="hjelpSikkerhet">Hjelp og sikkerhet</h2>
 
       <div class="liste">
+        <button id="registrer" data-tekst="registrer">Registrer passnøkkel</button>
+        <button id="endre-passord" data-tekst="endre">Bytt passord</button>
+        <button id="ny-ansatt" data-tekst="nyAnsatt" hidden>Ny ansatt</button>
         <a href="#" id="personvern" data-tekst="personvern">
           Personvern og sikkerhet
         </a>
@@ -65,7 +68,7 @@
 
       <button id="logg-ut" class="logg-ut" data-tekst="loggUt">Logg ut</button>
 
-      <p id="melding"></p>
+      <p id="melding" role="status"></p>
     </main>
 
     <div class="bunn">
@@ -132,8 +135,10 @@
       </div>
 
       <div id="dialog-innhold"></div>
+      <p role="alert" id="dialog-feil"></p>
     </dialog>
 
+    <script src="webauthn.js"></script>
     <script src="innlogging.js"></script>
     <script src="profil.js"></script>
   </body>

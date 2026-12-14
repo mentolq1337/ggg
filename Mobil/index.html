@@ -15,11 +15,11 @@
 
     <form class="logg-inn-skjema" onsubmit="loggInn(event)">
       <label for="brukernavn">Brukernavn</label>
-      <input type="text" id="brukernavn" placeholder="Skriv inn brukernavn">
+      <input type="text" id="brukernavn" autocomplete="username" autocapitalize="none" placeholder="Skriv inn brukernavn">
 
       <label for="passord">Passord</label>
       <div class="passord-felt">
-        <input type="password" id="passord" placeholder="Skriv inn passord">
+        <input type="password" id="passord" autocomplete="current-password" placeholder="Skriv inn passord">
         <button type="button" class="vis-passord" aria-label="Vis passord"
           onclick="const p = document.getElementById('passord'); p.type = p.type === 'password' ? 'text' : 'password';">
           👁
@@ -34,7 +34,7 @@
         Kontakt administratoren din for å få nytt passord.
       </p>
 
-      <p id="feilmelding" class="feilmelding" hidden>
+      <p id="feilmelding" class="feilmelding" role="alert" hidden>
         Skriv inn både brukernavn og passord.
       </p>
 
@@ -42,48 +42,42 @@
 
       <div class="eller"><span>eller</span></div>
 
-      <button type="button" class="knapp-kant" onclick="visFaceId()">
-        Logg inn med Face ID
+      <button type="button" class="knapp-kant" onclick="loggInn(event, true)">
+        Logg inn med passnøkkel / Face ID
       </button>
     </form>
 
     <p class="tilgang">Trenger du tilgang? Kontakt administrator.</p>
   </main>
 
+  <script src="webauthn.js"></script>
+  <script src="innlogging.js" data-login></script>
   <script>
-    function visFaceId() {
-      const feil = document.getElementById('feilmelding');
-      feil.textContent = 'Face ID er ikke tilgjengelig her. Logg inn med brukernavn.';
-      feil.hidden = false;
-    }
-
-    async function loggInn(event) {
+    async function loggInn(event, medNokkel = false) {
       event.preventDefault();
 
       const brukernavn = document.getElementById('brukernavn').value.trim();
       const passord = document.getElementById('passord').value;
       const feil = document.getElementById('feilmelding');
 
-      if (brukernavn === '' || passord === '') {
+      if (!medNokkel && (brukernavn === '' || passord === '')) {
         feil.textContent = 'Skriv inn både brukernavn og passord.';
         feil.hidden = false;
         return;
       }
 
-      const svar = await fetch('/api/logg-inn', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ brukernavn, passord })
-      });
-
-      if (!svar.ok) {
-        feil.textContent = 'Feil brukernavn eller passord.';
-        feil.hidden = false;
-        return;
-      }
-
+      const buttons = document.querySelectorAll('form button');
+      buttons.forEach(button => button.disabled = true);
       feil.hidden = true;
-      location.href = 'i-dag.html';
+      try {
+        if (medNokkel) await passnokkel('logg-inn');
+        else await api('/api/logg-inn', { method: 'POST', body: { brukernavn, passord } });
+        location.replace('i-dag.html');
+      } catch (error) {
+        feil.textContent = error.message;
+        feil.hidden = false;
+        buttons.forEach(button => button.disabled = false);
+      }
     }
   </script>
 </body>

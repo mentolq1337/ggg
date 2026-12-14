@@ -2,6 +2,25 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+.meny a {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.liste button, .logg-ut, .dialog-lagre {
+  min-height: 52px;
+}
+
+#dialog-feil {
+  color: #b91c1c;
+}
+
 h2 {
   font-size: 13px;
   color: #66767b;
