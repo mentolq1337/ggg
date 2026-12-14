@@ -24,11 +24,14 @@
     visSide('liste');
     const liste = felt('meldinger');
     const aktive = meldinger.filter(m => !m.gjort);
+    const ferdige = felt('ferdige');
+    ferdige.replaceChildren();
+    felt('arkiv').hidden = aktive.length === meldinger.length;
     const uleste = aktive.filter(m => m.ulest).length;
     felt('antall').textContent = aktive.length ? `${uleste} ulest${uleste === 1 ? '' : 'e'} av ${aktive.length}` : '';
     felt('tom').hidden = aktive.length > 0;
     liste.replaceChildren();
-    for (const melding of aktive) {
+    for (const melding of meldinger) {
       const knapp = document.createElement('button');
       knapp.type = 'button';
       knapp.className = melding.ulest ? 'melding ulest' : 'melding';
@@ -40,7 +43,7 @@
       emne.textContent = melding.tittel;
       knapp.append(fra, emne);
       knapp.onclick = () => apne(melding);
-      liste.append(knapp);
+      (melding.gjort ? ferdige : liste).append(knapp);
     }
   }
 
@@ -87,6 +90,7 @@
   function apne(melding) {
     valgt = melding;
     visSide('detalj');
+    felt('ferdig').hidden = melding.gjort;
     felt('detalj-fra').textContent = melding.fra;
     felt('detalj-tittel').textContent = melding.tittel;
     felt('detalj-tekst').textContent = melding.tekst;

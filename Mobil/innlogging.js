@@ -44,7 +44,10 @@ async function passnokkel(action) {
   const start = action === "registrer"
     ? SimpleWebAuthnBrowser.startRegistration
     : SimpleWebAuthnBrowser.startAuthentication;
-  const body = await start({ optionsJSON }).catch(() => {
+  const body = await start({ optionsJSON }).catch(error => {
+    if (error.code === "ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED") {
+      throw new Error("Passnøkkelen er allerede registrert på denne enheten.");
+    }
     throw new Error("Avbrutt eller ingen passnøkkel tilgjengelig.");
   });
   return api(path, { method: "POST", body });

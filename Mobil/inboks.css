@@ -1,34 +1,34 @@
 [hidden] {
     display: none !important;
   }
-  
+
   body.book-side {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
   }
-  
+
   .book-topp {
     justify-content: center;
   }
-  
+
   .book-topp h1 {
     font-size: 28px;
     text-align: center;
   }
-  
+
   .book-innhold {
     flex: 1;
     gap: 16px;
     padding: 24px 16px calc(100px + env(safe-area-inset-bottom));
     overflow-wrap: anywhere;
   }
-  
+
   .liten-tittel {
     font-size: 16px;
     text-align: center;
   }
-  
+
   #liste,
   #detalj,
   .meldinger {
@@ -52,6 +52,12 @@
 
   #antall {
     margin: 0;
+  }
+
+  #arkiv summary {
+    padding: 18px 4px;
+    font-weight: 600;
+    cursor: pointer;
   }
 
   #antall:empty {
@@ -81,13 +87,13 @@
     opacity: 0.65;
     cursor: default;
   }
-  
+
   .meldinger {
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
-  
+
   .book-innhold .melding {
     min-height: 90px;
     border: 2px solid #e5e7eb;
@@ -102,80 +108,78 @@
     cursor: pointer;
     box-shadow: 0 8px 20px rgba(15, 118, 110, 0.08);
   }
-  
+
   .melding.ulest {
     border-color: var(--gronn);
     background: #f3fbfa;
   }
-  
+
   .book-innhold button:enabled:active {
     transform: scale(0.98);
   }
-  
+
   .book-innhold button:focus-visible {
     outline: 3px solid var(--gronn);
     outline-offset: 2px;
   }
-  
+
   .fra {
     font-size: 16px;
     font-weight: 700;
     color: var(--gronn);
   }
-  
+
   .emne {
     font-size: 22px;
     font-weight: 700;
     line-height: 1.25;
     color: var(--tekst);
   }
-  
+
   #detalj {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 14px;
   }
-  
+
   #detalj-fra,
   #detalj-tittel,
   #detalj-tekst {
     width: 100%;
     text-align: left;
   }
-  
+
   #detalj-tittel {
     font-size: 28px;
     font-weight: 700;
     line-height: 1.2;
   }
-  
+
   #detalj-tekst {
     font-size: 20px;
     line-height: 1.45;
     white-space: pre-wrap;
   }
-  
+
   #tom {
     font-size: 18px;
   }
-  
+
   #ferdig,
   #tilbake {
     min-height: 68px;
     font-size: 18px;
   }
-  
+
   .meny .ikon {
     padding: 6px 8px;
   }
-  
+
   .meny a {
     font-size: 12px;
   }
-  
+
   .bunn {
     padding-bottom: env(safe-area-inset-bottom);
   }
-
-  
