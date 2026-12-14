@@ -1,10 +1,11 @@
 // Lager kartet, med midten i Trondheim
 const kart = L.map("kart").setView([63.4305, 10.3951], 13);
 
-// Kartbildene fra OpenStreetMap
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+// Bruk Carto/OSM-fliser: tile.openstreetmap.org blokkerer mange klienter (403).
+L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
   maxZoom: 19,
-  attribution: "© OpenStreetMap",
+  subdomains: "abcd",
+  attribution: "© OpenStreetMap © CARTO",
 }).addTo(kart);
 
 // Api med kordinater
