@@ -1,0 +1,468 @@
+
+/* Fjerner standard mellomrom fra nettleseren */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Grunnleggende design for hele siden */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F4F6F7;
+    color: #183038;
+}
+
+/* Tilpasser innholdet til mobilskjermer */
+.i-dag {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    margin: 0 auto;
+
+    /* Ekstra plass nederst for navigasjonsmenyen */
+    padding: 24px 20px 100px;
+}
+
+/* Øverste del av siden */
+.topp {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Hilsenen til brukeren */
+.hilsen h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+/* Datoen under hilsenen */
+.hilsen p {
+    font-size: 14px;
+    color: #70848C;
+}
+
+/* Plasserer knappene ved siden av hverandre */
+.topp-knapper {
+    display: flex;
+    gap: 8px;
+}
+
+/* Design for varslings- og meldingsknappene */
+.ikon-knapp {
+    width: 36px;
+    height: 36px;
+    background-color: white;
+    color: #087D83;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+
+    /* Sentrerer ikonet i knappen */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Gjør det mulig å plassere den røde prikken */
+    position: relative;
+}
+
+/* Rød prikk for nye varsler */
+.varsel-prikk {
+    width: 8px;
+    height: 8px;
+    background-color: #D95050;
+    border: 1px solid white;
+    border-radius: 50%;
+
+    /* Plasserer prikken øverst til høyre */
+    position: absolute;
+    top: 5px;
+    right: 5px;
+}
+
+/* =========================
+   STATISTIKKORT
+   ========================= */
+
+/* Plasserer de tre kortene ved siden av hverandre */
+.statistikk {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 26px;
+}
+
+/* Design for hvert statistikkort */
+.statistikk-kort {
+    background-color: white;
+    border-radius: 15px;
+    padding: 14px 8px;
+    text-align: center;
+}
+
+/* Tallene i kortene */
+.statistikk-kort h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+/* Teksten under tallene */
+.statistikk-kort p {
+    font-size: 12px;
+    color: #70848C;
+}
+
+/* Gir tallet for fullførte oppgaver turkis farge */
+.fullfort h2 {
+    color: #087D83;
+}
+
+/* =========================
+   DAGENS OPPDRAG
+   ========================= */
+
+/* Avstand mellom statistikk og oppdrag */
+.oppdrag {
+    margin-top: 38px;
+}
+
+/* Plasserer overskriften og kartknappen på samme rad */
+.oppdrag-topp {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Overskriften */
+.oppdrag-topp h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Design for Vis kart-knappen */
+.vis-kart {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: #087D83;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    /* Fjerner understreken fra lenken */
+text-decoration: none;
+}
+
+/* =========================
+   OPPDRAGSKORT
+   ========================= */
+
+/* Grunnleggende design for oppdragskort */
+.oppdrag-kort {
+    background-color: white;
+    border-radius: 15px;
+    padding: 17px;
+    margin-bottom: 14px;
+    border: 1px solid transparent;
+    position: relative;
+}
+
+/* Turkis kant rundt pågående oppdrag */
+.oppdrag-kort.pagaende {
+    border-color: #CEE4E5;
+}
+
+/* Den lille turkise streken på venstre side */
+.pagaende::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 17px;
+    width: 3px;
+    height: 28px;
+    background-color: #087D83;
+    border-radius: 2px;
+}
+
+/* Plasserer tidspunkt og status på samme rad */
+.kort-topp {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+/* Tidspunkt for oppdraget */
+.tidspunkt {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Statusmerket */
+.status {
+    background-color: #E3F1F1;
+    color: #087D83;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 18px;
+    border-radius: 7px;
+}
+
+/* Navnet på oppdraget */
+.oppdrag-kort h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+/* Adresse og stedsikon */
+.adresse {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #70848C;
+}
+
+/* =========================
+   KNAPPER I OPPDRAGSKORT
+   ========================= */
+
+/* Plasserer de to små knappene ved siden av hverandre */
+.oppdrag-knapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 24px;
+    margin-bottom: 15px;
+}
+
+/* Design for veibeskrivelse og ring kunden */
+.handling-knapp {
+    background-color: #F4F6F7;
+    color: #087D83;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 6px;
+    min-height: 44px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+
+    /* Plasserer ikon og tekst ved siden av hverandre */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Design for den store turkise knappen */
+.ferdig-knapp {
+    width: 100%;
+    min-height: 44px;
+    background-color: #087D83;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    /* Sentrerer ikon og tekst */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Mørkere farge når brukeren trykker på knappen */
+.ferdig-knapp:active {
+    background-color: #06666B;
+}
+
+/* =========================
+   PLANLAGT OPPDRAG
+   ========================= */
+
+/* Grått statusmerke for planlagte oppdrag */
+.planlagt .status {
+    background-color: #F4F6F7;
+    color: #70848C;
+    font-weight: 400;
+}
+
+/* =========================
+   NAVIGASJONSMENY
+   ========================= */
+
+/* Holder menyen fast nederst på skjermen */
+.bunn {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 420px;
+    background-color: white;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* Fordeler menypunktene jevnt */
+.meny {
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0 12px;
+}
+
+/* Design for hvert menypunkt */
+.meny a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+/* Området rundt hvert ikon */
+.meny .ikon {
+    display: flex;
+    padding: 6px 8px;
+    border-radius: 16px;
+}
+
+/* Størrelse og utseende på ikonene */
+.meny svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Turkis tekst og ikon for aktiv side */
+.meny a.aktiv {
+    color: #087D83;
+}
+
+/* Lys turkis bakgrunn rundt aktivt ikon */
+.meny a.aktiv .ikon {
+    background-color: #e6f4f2;
+}
+
+/* =========================
+   POPUP-VINDUER
+   ========================= */
+
+/* Design og plassering av popup-vinduet */
+.popup {
+    width: 90%;
+    max-width: 340px;
+    margin: auto;
+    padding: 24px;
+    border: none;
+    border-radius: 18px;
+    background-color: white;
+    color: #183038;
+}
+
+/* Gjør bakgrunnen mørkere når popupen er åpen */
+.popup::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Overskriften i popup-vinduet */
+.popup h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+/* Hvert enkelt varsel */
+.varsel {
+    padding: 16px 0;
+    border-top: 1px solid #E3E8E8;
+}
+
+.varsel h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.varsel p {
+    font-size: 13px;
+    color: #70848C;
+}
+
+/* Turkis lukkeknapp */
+.lukk-popup {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background-color: #087D83;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* =========================
+   RING KUNDEN - POPUP
+   ========================= */
+
+/* Sentrerer innholdet i ringevinduet */
+.ring-popup {
+    text-align: center;
+}
+
+/* Rund bakgrunn rundt telefonikonet */
+.telefon-ikon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    background-color: #E3F1F1;
+    color: #087D83;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Teksten under overskriften */
+.ring-popup p {
+    font-size: 14px;
+    color: #70848C;
+    margin-bottom: 12px;
+}
+
+/* Avbryt-knappen */
+.avbryt-knapp {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    background-color: #F4F6F7;
+    color: #183038;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
