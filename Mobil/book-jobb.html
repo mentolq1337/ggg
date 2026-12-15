@@ -156,29 +156,32 @@
   <script src="innlogging.js"></script>
   <script>
     let hva = '';
+    let valgtKunde = null;
+    let kunder = [];
+    let sender = false;
+
     const datoFelt = document.getElementById('dato');
     const tidFelt = document.getElementById('tid');
     const lengdeFelt = document.getElementById('lengde');
-
-    // ---------- Kunder ----------
-    const kunder = [
-      { navn: 'Bygg A', adresse: 'Storgata 12' },
-      { navn: 'Ole Pedersen', adresse: 'Kirkegata 25' },
-      { navn: 'Ole Brumm', adresse: 'Karl Johans gate 15' },
-      { navn: 'Trondheim eiendom', adresse: 'Ila skole' },
-      { navn: 'Elgeseter borettslag', adresse: 'Elgeseter gate 10' }
-    ];
-
     const kundeArk = document.getElementById('kunde-ark');
     const kundeSok = document.getElementById('kunde-sok');
     const kundeListe = document.getElementById('kunde-liste');
+    const oppsummering = document.getElementById('oppsummering');
+    const bekreftelse = document.getElementById('bekreftelse');
+
+    function visFeil(tekst) {
+      oppsummering.textContent = tekst;
+      oppsummering.classList.add('feil');
+      bekreftelse.hidden = true;
+    }
 
     function visKunder(sok) {
       kundeListe.innerHTML = '';
-      const ord = sok.toLowerCase();
-      const treff = kunder.filter(k =>
-        k.navn.toLowerCase().includes(ord) || k.adresse.toLowerCase().includes(ord)
-      );
+      const ord = (sok || '').toLowerCase();
+      const treff = kunder.filter(function (k) {
+        return (k.navn || '').toLowerCase().includes(ord)
+          || (k.adresse || '').toLowerCase().includes(ord);
+      });
 
       if (treff.length === 0) {
         const li = document.createElement('li');
@@ -200,10 +203,10 @@
 
         const adresse = document.createElement('span');
         adresse.className = 'kunde-adresse';
-        adresse.textContent = k.adresse;
+        adresse.textContent = k.adresse || '';
 
         knapp.append(navn, adresse);
-        knapp.addEventListener('click', () => velgKunde(k));
+        knapp.addEventListener('click', function () { velgKunde(k); });
         li.appendChild(knapp);
         kundeListe.appendChild(li);
       });
@@ -222,8 +225,9 @@
     }
 
     function velgKunde(k) {
+      valgtKunde = k;
       document.getElementById('kunde-navn').textContent = k.navn;
-      document.getElementById('kunde-adresse').textContent = k.adresse;
+      document.getElementById('kunde-adresse').textContent = k.adresse || '';
       lukkKunder();
     }
 
@@ -233,7 +237,19 @@
       document.getElementById('ny-navn').focus();
     }
 
-    function lagreNyKunde() {
+    async function hentKunder() {
+      const svar = await fetch('/api/kunder');
+      if (svar.status === 401) {
+        location.href = 'index.html';
+        return;
+      }
+      if (!svar.ok) throw new Error('kunder');
+      kunder = await svar.json();
+      const byggA = kunder.find(function (k) { return k.navn === 'Bygg A'; });
+      velgKunde(byggA || kunder[0] || { id: null, navn: 'Velg kunde', adresse: '' });
+    }
+
+    async function lagreNyKunde() {
       const navn = document.getElementById('ny-navn').value.trim();
       const adresse = document.getElementById('ny-adresse').value.trim();
       const feil = document.getElementById('ny-feil');
@@ -244,28 +260,48 @@
       }
 
       feil.hidden = true;
-      const ny = { navn: navn, adresse: adresse || 'Ingen adresse' };
+      const svar = await fetch('/api/kunder', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ navn: navn, adresse: adresse })
+      });
+      if (svar.status === 401) {
+        location.href = 'index.html';
+        return;
+      }
+      if (!svar.ok) {
+        const data = await svar.json().catch(function () { return {}; });
+        feil.textContent = data.feil || 'Kunne ikke lagre kunden.';
+        feil.hidden = false;
+        return;
+      }
+
+      const ny = await svar.json();
       kunder.unshift(ny);
       document.getElementById('ny-navn').value = '';
       document.getElementById('ny-adresse').value = '';
       velgKunde(ny);
     }
 
-    kundeSok.addEventListener('input', () => visKunder(kundeSok.value));
+    kundeSok.addEventListener('input', function () { visKunder(kundeSok.value); });
 
-    // ---------- Dato og tid ----------
-    // Ikke mulig å velge en dato som har vært
-    datoFelt.min = new Date().toISOString().split('T')[0];
+    // Oslo-dato (ikke UTC), så min-dato matcher serveren.
+    const osloDato = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Oslo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date());
+    datoFelt.min = osloDato;
+    datoFelt.value = osloDato;
 
-    // Startverdi for klokkeslett: neste hele kvarter
     const naa = new Date();
     naa.setMinutes(Math.ceil(naa.getMinutes() / 15) * 15, 0, 0);
     tidFelt.value = naa.toTimeString().slice(0, 5);
 
-    // «Hva skal gjøres» – bare én kan være valgt
     document.querySelectorAll('.valg button').forEach(function (knapp) {
       knapp.addEventListener('click', function () {
-        document.querySelectorAll('.valg button').forEach(b => b.classList.remove('aktiv'));
+        document.querySelectorAll('.valg button').forEach(function (b) { b.classList.remove('aktiv'); });
         knapp.classList.add('aktiv');
         hva = knapp.textContent;
         oppdaterOppsummering();
@@ -286,9 +322,8 @@
       const tekst = [hva, finDato(datoFelt.value), tidFelt.value, lengdeFelt.value]
         .filter(Boolean)
         .join(' · ');
-      const o = document.getElementById('oppsummering');
-      o.textContent = tekst || 'Velg hva, dato og klokkeslett.';
-      o.classList.remove('feil');
+      oppsummering.textContent = tekst || 'Velg hva, dato og klokkeslett.';
+      oppsummering.classList.remove('feil');
     }
 
     function visNotat() {
@@ -296,24 +331,63 @@
       document.querySelector('.notat-knapp').hidden = true;
     }
 
-    function bookJobb() {
-      if (!hva || !datoFelt.value || !tidFelt.value) {
-        const o = document.getElementById('oppsummering');
-        o.textContent = 'Du må velge hva, dato og klokkeslett.';
-        o.classList.add('feil');
+    async function bookJobb() {
+      if (sender) return;
+      const helDag = lengdeFelt.value === 'Hel dag';
+      if (!valgtKunde || !valgtKunde.id) {
+        visFeil('Velg en kunde først.');
         return;
       }
-      document.getElementById('bekreftelse').hidden = false;
-      setTimeout(gaTilbake, 1200);
+      if (!hva || !datoFelt.value || !lengdeFelt.value || (!helDag && !tidFelt.value)) {
+        visFeil('Du må velge hva, dato, klokkeslett og varighet.');
+        return;
+      }
+
+      sender = true;
+      oppsummering.classList.remove('feil');
+      oppsummering.textContent = 'Booker …';
+
+      const body = {
+        kunde_id: valgtKunde.id,
+        type: hva,
+        dato: datoFelt.value,
+        varighet: lengdeFelt.value,
+        notat: document.getElementById('notat').value.trim()
+      };
+      if (!helDag) body.tid = tidFelt.value;
+
+      try {
+        const svar = await fetch('/api/oppdrag', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (svar.status === 401) {
+          location.href = 'index.html';
+          return;
+        }
+        const data = await svar.json().catch(function () { return {}; });
+        if (!svar.ok) {
+          visFeil(data.feil || 'Kunne ikke booke jobben.');
+          sender = false;
+          return;
+        }
+        bekreftelse.hidden = false;
+        oppsummering.textContent = data.tittel + ' · ' + data.dato + ' · ' + data.tid;
+        setTimeout(function () { location.href = 'i-dag.html'; }, 900);
+      } catch (error) {
+        visFeil('Kunne ikke booke jobben. Prøv igjen.');
+        sender = false;
+      }
     }
 
     function gaTilbake() {
-      if (document.referrer !== '') {
-        history.back();
-      } else {
-        location.href = 'i-dag.html';
-      }
+      location.href = 'i-dag.html';
     }
+
+    hentKunder().catch(function () {
+      visFeil('Kunne ikke hente kunder. Sjekk at serveren kjører.');
+    });
   </script>
 </body>
 </html>

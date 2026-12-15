@@ -20,7 +20,12 @@ export async function newPassword(password) {
 export async function matches(password, stored) {
   if (typeof password !== "string" || !password || password.length > 128) return false;
   const [method, salt, digest] = (stored ?? "").split(":");
-  const key = await derive(password, Buffer.from(salt || "", "hex"), 32, options);
-  const expected = Buffer.from(digest || "", "hex");
-  return method === "scrypt" && expected.length === key.length && timingSafeEqual(key, expected);
+  if (method !== "scrypt" || !salt || !digest) return false;
+  try {
+    const key = await derive(password, Buffer.from(salt, "hex"), 32, options);
+    const expected = Buffer.from(digest, "hex");
+    return expected.length === key.length && timingSafeEqual(key, expected);
+  } catch {
+    return false;
+  }
 }

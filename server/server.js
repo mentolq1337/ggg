@@ -8,6 +8,22 @@ import { incidents } from "./reports.js";
 import { ApiError } from "./validation.js";
 import { work } from "./work.js";
 
+const loopback = new Set(["localhost", "127.0.0.1", "::1"]);
+
+// Browsers treat localhost and 127.0.0.1 as different origins.
+function sameLocalOrigin(allowed, incoming) {
+  if (incoming === allowed.origin) return true;
+  try {
+    const other = new URL(incoming);
+    // Local demos mix localhost/127.0.0.1 and ephemeral test ports.
+    return allowed.protocol === other.protocol
+      && loopback.has(allowed.hostname)
+      && loopback.has(other.hostname);
+  } catch {
+    return false;
+  }
+}
+
 export function createApp(db, origin) {
   const app = express();
   app.disable("x-powered-by");
@@ -30,7 +46,7 @@ export function createApp(db, origin) {
   app.use("/api", api);
   api.use((req, res, next) => {
     res.set("Cache-Control", "no-store");
-    if (req.headers.origin && req.headers.origin !== origin.origin) {
+    if (req.headers.origin && !sameLocalOrigin(origin, req.headers.origin)) {
       throw new ApiError(403, "Åpne appen fra riktig adresse.");
     }
     next();
